@@ -1,4 +1,5 @@
 node_modules/
 vendor/
+release/
 data/poe2-skilltree-export.json
 data/poe2db-data-ru.json
