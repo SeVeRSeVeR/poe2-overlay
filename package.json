@@ -7,7 +7,9 @@
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
-    "extract": "node tools/extract-tree.js"
+    "extract": "node tools/extract-tree.js",
+    "glossary": "node tools/extract-glossary.js",
+    "test": "node tools/test-build-code.mjs"
   },
   "devDependencies": {
     "electron": "^45.7.0"

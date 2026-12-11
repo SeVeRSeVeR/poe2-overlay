@@ -1,12 +1,24 @@
 import { buildRenderModel } from './tree-data.js';
 import { renderTree } from './tree.js';
 import { createTooltip } from './tooltip.js';
+import { parseTreeCode } from './build-code.js';
 
 const svg = document.getElementById('tree');
-const tooltipEl = document.getElementById('tooltip');
-const tooltip = createTooltip(tooltipEl);
+const tooltip = createTooltip(document.getElementById('tooltip'));
 const statusEl = document.getElementById('status');
 const modeEl = document.getElementById('mode-indicator');
+const badgeBuildEl = document.getElementById('badge-build');
+const importBtn = document.getElementById('open-import');
+const importPanel = document.getElementById('import-panel');
+const codeInput = document.getElementById('build-code');
+const applyBtn = document.getElementById('apply-build');
+const clearBtn = document.getElementById('clear-build');
+const closeBtn = document.getElementById('close-panel');
+const importStatusEl = document.getElementById('import-status');
+
+let tree = null;
+let render = null;
+let glossary = {};
 
 function showStatus(text) {
   statusEl.textContent = text;
@@ -19,14 +31,115 @@ function setModeIndicator(clickThrough) {
   modeEl.classList.toggle('mode-interactive', !clickThrough);
 }
 
-async function main() {
-  const tree = await window.api.loadTree();
-  if (!tree || tree.error) {
-    showStatus(tree?.error || 'Не удалось загрузить data/tree.json');
+function setImportStatus(text, isError = false) {
+  importStatusEl.textContent = text;
+  importStatusEl.classList.toggle('error', isError);
+}
+
+// --- Панель импорта кода билда ---
+// Окно focusable:false, поэтому на время открытия панели включаем фокус (IPC в main).
+function openImport() {
+  importPanel.hidden = false;
+  document.addEventListener('keydown', onPanelKeydown);
+  // Включение фокуса окна — асинхронный IPC; каретку в поле ставим после его завершения.
+  window.api.setFocusable(true).then(() => {
+    requestAnimationFrame(() => codeInput.focus());
+  });
+}
+
+function closeImport() {
+  importPanel.hidden = true;
+  document.removeEventListener('keydown', onPanelKeydown);
+  window.api.setFocusable(false);
+  codeInput.blur();
+}
+
+// Escape закрывает панель при фокусе на любой её части (слушатель на document).
+function onPanelKeydown(e) {
+  if (e.key === 'Escape') closeImport();
+}
+
+function applyBuild() {
+  if (!tree || !render) return;
+  let parsed;
+  try {
+    parsed = parseTreeCode(codeInput.value, tree);
+  } catch (err) {
+    setImportStatus(`Ошибка: ${err.message}`, true);
     return;
   }
+
+  const cls = tree.classes[parsed.classId - 1];
+  const warnings = [];
+  if (!cls) {
+    warnings.push(
+      `класс ${parsed.classId} не найден в дереве (ожидается 1..${tree.classes.length}) — старт класса не добавлен`,
+    );
+  }
+  if (parsed.secondaryAscendClassId > 0) {
+    warnings.push('второе восхождение не поддерживается');
+  }
+
+  const keys = new Set(parsed.keys);
+
+  // Стартовые ноды класса и восхождения в коде не кодируются — добавляем их.
+  if (cls) {
+    const classStart = tree.nodes.find(
+      (n) => n.type === 'classStart' && n.className === cls.name,
+    );
+    if (classStart) keys.add(classStart.key);
+    if (parsed.ascendClassId >= 1 && parsed.ascendClassId <= cls.ascendancies.length) {
+      const ascName = cls.ascendancies[parsed.ascendClassId - 1];
+      const ascStart = tree.nodes.find(
+        (n) => n.type === 'ascendancyStart' && n.className === cls.name && n.ascendancyName === ascName,
+      );
+      if (ascStart) keys.add(ascStart.key);
+    }
+  }
+
+  render.setHighlighted(keys);
+  badgeBuildEl.textContent = `Билд: ${keys.size} нодов${cls ? ` (${cls.name})` : ''}`;
+  badgeBuildEl.hidden = false;
+
+  if (parsed.unknownCount > 0) {
+    warnings.push(
+      `${parsed.unknownCount} нодов не найдено — проверьте версию дерева (ожидаем ${parsed.treeVersion}, поддерживается 1_0)`,
+    );
+  }
+  if (warnings.length) {
+    setImportStatus(`Применено: ${keys.size} нодов; ${warnings.join('; ')}`, true);
+  } else {
+    setImportStatus(`Применено: ${keys.size} нодов${cls ? `, класс ${cls.name}` : ''}`);
+  }
+}
+
+function clearBuild() {
+  if (render) render.setHighlighted(new Set());
+  badgeBuildEl.hidden = true;
+  setImportStatus('Подсветка очищена');
+}
+
+importBtn.addEventListener('click', openImport);
+closeBtn.addEventListener('click', closeImport);
+applyBtn.addEventListener('click', applyBuild);
+clearBtn.addEventListener('click', clearBuild);
+
+async function main() {
+  const [loadedTree, loadedGlossary] = await Promise.all([
+    window.api.loadTree(),
+    window.api.loadGlossary(),
+  ]);
+  if (!loadedTree || loadedTree.error) {
+    showStatus(loadedTree?.error || 'Не удалось загрузить data/tree.json');
+    return;
+  }
+  tree = loadedTree;
+  glossary = loadedGlossary && !loadedGlossary.error ? loadedGlossary : {};
+  if (!loadedGlossary || loadedGlossary.error) {
+    console.warn('Глоссарий не загружен (переводы будут отключены):', loadedGlossary?.error);
+  }
   const model = buildRenderModel(tree);
-  renderTree(svg, model, tooltip);
+  render = renderTree(svg, model, tooltip, glossary);
   showStatus(`Нодов: ${model.nodes.length}, связей: ${model.edges.length}`);
   setTimeout(() => { statusEl.hidden = true; }, 5000);
 }
@@ -35,9 +148,17 @@ async function main() {
 window.api.onClickThroughStateChange(setModeIndicator);
 window.api.onInit(({ hotkey, clickThrough, quitHotkey }) => {
   setModeIndicator(clickThrough);
+  const badgeHotkeyEl = document.getElementById('badge-hotkey');
   if (hotkey) {
-    document.getElementById('badge-hotkey').textContent =
-      `${hotkey.replace('CommandOrControl', 'Ctrl').replace('Alt', 'Alt+')} — click-through`;
+    // 'CommandOrControl+Alt+O' -> 'Ctrl+Alt+O' (побайтово по сегментам, без двойного плюса)
+    const label = hotkey
+      .split('+')
+      .map((part) => (part === 'CommandOrControl' ? 'Ctrl' : part))
+      .join('+');
+    badgeHotkeyEl.textContent = `${label} — click-through`;
+  } else {
+    badgeHotkeyEl.textContent = 'click-through: хоткей не зарегистрирован';
+    badgeHotkeyEl.classList.add('badge-warn');
   }
   if (!quitHotkey) {
     document.getElementById('badge-quit').classList.add('badge-warn');

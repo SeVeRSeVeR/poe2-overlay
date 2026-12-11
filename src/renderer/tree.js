@@ -7,7 +7,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const MIN_SCALE = 0.02;
 const MAX_SCALE = 12;
 
-export function renderTree(svg, model, tooltip) {
+export function renderTree(svg, model, tooltip, glossary = {}) {
   svg.innerHTML = '';
   const viewport = document.createElementNS(SVG_NS, 'g');
   svg.appendChild(viewport);
@@ -25,6 +25,7 @@ export function renderTree(svg, model, tooltip) {
   viewport.appendChild(edgesGroup);
 
   const nodesGroup = document.createElementNS(SVG_NS, 'g');
+  const circles = []; // для подсветки нодов билда
   for (const n of model.nodes) {
     const c = document.createElementNS(SVG_NS, 'circle');
     c.setAttribute('cx', n.x);
@@ -34,8 +35,18 @@ export function renderTree(svg, model, tooltip) {
     c.setAttribute('class', `node node-${n.type}`);
     c.dataset.id = n.id;
     nodesGroup.appendChild(c);
+    circles.push({ el: c, id: n.id, baseR: n.r });
   }
   viewport.appendChild(nodesGroup);
+
+  // Подсветка нодов билда: зелёная обводка + чуть больше радиус.
+  function setHighlighted(keys) {
+    for (const c of circles) {
+      const on = keys.has(c.id);
+      c.el.classList.toggle('highlight', on);
+      c.el.setAttribute('r', on ? c.baseR * 1.35 : c.baseR);
+    }
+  }
 
   // --- пан и зум ---
   const view = { k: 1, tx: 0, ty: 0 };
@@ -100,12 +111,12 @@ export function renderTree(svg, model, tooltip) {
     if (!node) return;
     hovered = circle;
     circle.classList.add('hover');
-    tooltip.show(tooltipHtml(node), e.clientX, e.clientY);
+    tooltip.show(tooltipHtml(node, glossary), e.clientX, e.clientY);
   });
   svg.addEventListener('pointermove', (e) => {
     if (!hovered) return;
     const node = model.byId.get(hovered.dataset.id)?.ref;
-    if (node) tooltip.show(tooltipHtml(node), e.clientX, e.clientY);
+    if (node) tooltip.show(tooltipHtml(node, glossary), e.clientX, e.clientY);
   });
   svg.addEventListener('pointerout', (e) => {
     // Проверяем именно e.target: при быстром переходе между нодами pointerout может
@@ -124,5 +135,5 @@ export function renderTree(svg, model, tooltip) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(fitToViewport, 150);
   });
-  return { fitToViewport, view };
+  return { fitToViewport, view, setHighlighted };
 }

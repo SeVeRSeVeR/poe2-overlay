@@ -2,6 +2,8 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('api', {
   loadTree: () => ipcRenderer.invoke('tree:load'),
+  loadGlossary: () => ipcRenderer.invoke('glossary:load'),
+  setFocusable: (focusable) => ipcRenderer.invoke('overlay:set-focusable', focusable),
   onClickThroughStateChange: (callback) => {
     ipcRenderer.on('overlay:clickthrough-state', (_event, state) => callback(state));
   },

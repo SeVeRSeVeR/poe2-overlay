@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TREE_JSON = path.join(__dirname, '..', '..', 'data', 'tree.json');
+const GLOSSARY_JSON = path.join(__dirname, '..', '..', 'data', 'glossary.json');
 // Основной хоткей — Ctrl+Shift+O; если он занят другим приложением (register вернул false),
 // регистрируется запасной. Активный хоткей сообщается renderer-у для бейджа.
 const HOTKEY_CANDIDATES = ['CommandOrControl+Shift+O', 'CommandOrControl+Alt+O'];
@@ -55,6 +56,24 @@ app.whenReady().then(() => {
     } catch (err) {
       return { error: `Не удалось прочитать data/tree.json: ${err.message}. Запусти: node tools/extract-tree.js` };
     }
+  });
+
+  ipcMain.handle('glossary:load', async () => {
+    try {
+      return JSON.parse(readFileSync(GLOSSARY_JSON, 'utf8'));
+    } catch (err) {
+      return { error: `Не удалось прочитать data/glossary.json: ${err.message}. Запусти: npm run glossary` };
+    }
+  });
+
+  // Окно создаётся с focusable:false (оверлей не крадёт фокус у игры).
+  // Панель импорта кода требует ввода текста — renderer временно включает фокус.
+  ipcMain.handle('overlay:set-focusable', async (_event, focusable) => {
+    if (!win || win.isDestroyed()) return;
+    const focus = Boolean(focusable);
+    win.setFocusable(focus);
+    if (focus) win.focus();
+    else win.blur(); // после закрытия панели фокус не остаётся за оверлеем
   });
 
   for (const candidate of HOTKEY_CANDIDATES) {
