@@ -224,6 +224,7 @@ circle.node.highlight {
 
 .import-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
 }
@@ -249,6 +250,15 @@ circle.node.highlight {
 
 .import-actions .btn-primary:hover {
   background: rgba(22, 163, 74, 0.9);
+}
+
+.import-actions .btn-danger {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.import-actions .btn-danger:hover {
+  background: rgba(127, 29, 29, 0.6);
 }
 
 .import-status {

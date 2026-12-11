@@ -1,0 +1,5136 @@
+{
+  "generatedAt": "2026-12-11T20:48:32.869Z",
+  "source": "data/poe2-skilltree-export.json",
+  "classes": [
+    {
+      "classId": 1,
+      "className": "Marauder",
+      "startNodes": [
+        "47175"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "9988",
+          "name": "Smith's Masterwork",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20817.8,
+          "y": 7459.09,
+          "stats": "Can only use a Normal Body Armour +200 to Armour for each Connected Notable Passive Skill Allocated",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Smith of Kitava (класс Warrior), на пути к «Internal Layer», 2 шагов от старта"
+        },
+        {
+          "nodeId": "23005",
+          "name": "Renly's Training",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20376.1,
+          "y": 5090.69,
+          "stats": "Gain 35% Base Chance to Block from Equipped Shield instead of the Shield's value",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer (класс Warrior), на пути к «Turtle Charm», 3 шагов от старта"
+        },
+        {
+          "nodeId": "39411",
+          "name": "Answered Call",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20833.7,
+          "y": 4441.1,
+          "stats": "+1 to maximum number of Summoned Totems Trigger Ancestral Spirits when you Summon a Totem Grants Skill: Ancestral Spirits",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer (класс Warrior), на пути к «Wooden Wall», 3 шагов от старта"
+        },
+        {
+          "nodeId": "42275",
+          "name": "Earthbreaker",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18084.8,
+          "y": 3412.2,
+          "stats": "35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan (класс Warrior), на пути к «Ancestral Empowerment», 3 шагов от старта"
+        },
+        {
+          "nodeId": "57959",
+          "name": "Coal Stoker",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21954.6,
+          "y": 6074.6,
+          "stats": "Modifiers to Fire Resistance also grant Cold and Lightning Resistance at 50% of their value",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava (класс Warrior), на пути к «Forged in Flame», 3 шагов от старта"
+        },
+        {
+          "nodeId": "58704",
+          "name": "Anvil's Weight",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21155.2,
+          "y": 4441.1,
+          "stats": "Break Armour equal to 10% of Hit Damage dealt",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer (класс Warrior), на пути к «Imploding Impacts», 3 шагов от старта"
+        },
+        {
+          "nodeId": "59372",
+          "name": "Crushing Impacts",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -17718,
+          "y": 4045.96,
+          "stats": "25% more Damage against Heavy Stunned Enemies Your Hits are Crushing Blows",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan (класс Warrior), на пути к «Mountain Splitter», 3 шагов от старта"
+        },
+        {
+          "nodeId": "60634",
+          "name": "Colossal Capacity",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18392.8,
+          "y": 4012.69,
+          "stats": "Carry a Chest which adds 20 Inventory Slots",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan (класс Warrior), на пути к «Hulking Form», 3 шагов от старта"
+        },
+        {
+          "nodeId": "5710",
+          "name": "Brutal",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2864.47,
+          "y": 1160.02,
+          "stats": "10% increased Stun Buildup 16% increased Melee Damage +10 to Strength",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Marauder, на пути к «Sturdy Metal», 5 шагов от старта"
+        },
+        {
+          "nodeId": "7721",
+          "name": "Relentless",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2437.85,
+          "y": 1899.76,
+          "stats": "15% increased Armour Regenerate 0.5% of maximum Life per second +10 to Strength",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Marauder, на пути к «Titan's Determination», 5 шагов от старта"
+        },
+        {
+          "nodeId": "110",
+          "name": "Internal Layer",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21471,
+          "y": 7718.69,
+          "stats": "Body Armour grants Hits against you have 100% reduced Critical Damage Bonus",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava (класс Warrior), 3 шагов от старта"
+        },
+        {
+          "nodeId": "6127",
+          "name": "Jade Heritage",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20998.4,
+          "y": 4249.81,
+          "stats": "Gain a stack of Jade every second Grants Skill: Encase in Jade",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer (класс Warrior), 3 шагов от старта"
+        },
+        {
+          "nodeId": "8525",
+          "name": "Leather Bindings",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21238.3,
+          "y": 7993.38,
+          "stats": "Body Armour grants regenerate 3% of maximum Life per second",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava (класс Warrior), 3 шагов от старта"
+        },
+        {
+          "nodeId": "9997",
+          "name": "Molten Symbol",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21079.7,
+          "y": 8080.09,
+          "stats": "Body Armour grants 25% of Physical Damage from Hits taken as Fire Damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava (класс Warrior), 3 шагов от старта"
+        },
+        {
+          "nodeId": "12000",
+          "name": "Mysterious Lineage",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -17758.3,
+          "y": 4687.11,
+          "stats": "15% more Maximum Life",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan (класс Warrior), 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {}
+    },
+    {
+      "classId": 2,
+      "className": "Witch",
+      "startNodes": [
+        "54447"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "8415",
+          "name": "Sanguimancy",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2442.74,
+          "y": -18455.4,
+          "stats": "Skills gain a Base Life Cost equal to Base Mana Cost Grants Skill: Life Remnants",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Blood Mage, на пути к «Vitality Siphon», 2 шагов от старта"
+        },
+        {
+          "nodeId": "13289",
+          "name": "Barya of Kelari",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -1610.95,
+          "y": -14931.4,
+          "stats": "Grants Skill: Kelari, the Tainted Sands",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Disciple of Varashta (класс Sorceress), на пути к «Kelari's Deception», 2 шагов от старта"
+        },
+        {
+          "nodeId": "32705",
+          "name": "Barya of Navira",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2650.28,
+          "y": -14986.9,
+          "stats": "Grants Skill: Navira, the Last Mirage",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Disciple of Varashta (класс Sorceress), на пути к «Navira's Fracturing», 2 шагов от старта"
+        },
+        {
+          "nodeId": "34207",
+          "name": "Barya of Ruzhan",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -3689.62,
+          "y": -14931.4,
+          "stats": "Grants Skill: Ruzhan, the Blazing Sword",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Disciple of Varashta (класс Sorceress), на пути к «Ruzhan's Fury», 2 шагов от старта"
+        },
+        {
+          "nodeId": "2857",
+          "name": "Strike Twice",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -4227.59,
+          "y": -17208.1,
+          "stats": "Targets can be affected by two of your Shocks at the same time 25% less Magnitude of Shock you inflict",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Stormweaver (класс Sorceress), на пути к «Shaper of Storms», 3 шагов от старта"
+        },
+        {
+          "nodeId": "3605",
+          "name": "Unbound Encore",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5622.31,
+          "y": -14757.2,
+          "stats": "Grants Skill: Time Snap",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Chronomancer (класс Sorceress), на пути к «Ultimate Command», 3 шагов от старта"
+        },
+        {
+          "nodeId": "8867",
+          "name": "Constant Gale",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -4739.94,
+          "y": -17019.5,
+          "stats": "You have Arcane Surge",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Stormweaver (класс Sorceress), на пути к «Force of Will», 3 шагов от старта"
+        },
+        {
+          "nodeId": "12882",
+          "name": "Tempest Caller",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2876.25,
+          "y": -17019.5,
+          "stats": "Trigger Elemental Storm on Critical Hit with Spells Grants Skill: Elemental Storm",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Stormweaver (класс Sorceress), на пути к «Multiplying Squalls», 3 шагов от старта"
+        },
+        {
+          "nodeId": "17754",
+          "name": "Loyal Hellhound",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -617.166,
+          "y": -18419.8,
+          "stats": "Grants Skill: Summon Infernal Hound",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infernalist, на пути к «Loyal Pack», 3 шагов от старта"
+        },
+        {
+          "nodeId": "18348",
+          "name": "Altered Flesh",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -1243.25,
+          "y": -18160.1,
+          "stats": "15% of Physical Damage taken as Fire Damage 20% of Lightning Damage taken as Fire Damage 20% of Cold Damage taken as Fire Damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infernalist, на пути к «Beidat's Hand», 3 шагов от старта"
+        },
+        {
+          "nodeId": "23352",
+          "name": "Rupture the Soul",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 4429.43,
+          "y": -18384.9,
+          "stats": "Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Lich, на пути к «Incessant Cacophony», 3 шагов от старта"
+        },
+        {
+          "nodeId": "25239",
+          "name": "Demonic Possession",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -849.405,
+          "y": -18553.9,
+          "stats": "Grants Skill: Demon Form",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infernalist, на пути к «Mastered Darkness», 3 шагов от старта"
+        },
+        {
+          "nodeId": "26085",
+          "name": "Necromantic Conduit",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 4242.52,
+          "y": -18541.7,
+          "stats": "While you are not on Low Mana, you and Allies in your Presence have Unholy Might Lose 5% of maximum Mana per Second",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Lich, на пути к «Blackened Heart», 3 шагов от старта"
+        },
+        {
+          "nodeId": "28153",
+          "name": "Phased Form",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5984.28,
+          "y": -14757.2,
+          "stats": "Take 30% less Damage 4 seconds after being Damaged by an Enemy Hit, take Damage equal to 30% of that Hit's Damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Chronomancer (класс Sorceress), на пути к «Footprints in the Sand», 3 шагов от старта"
+        },
+        {
+          "nodeId": "33570",
+          "name": "Soulless Form",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 6264.87,
+          "y": -18541.7,
+          "stats": "10% of Damage taken bypasses Energy Shield No inherent Mana Regeneration Regenerate Mana equal to 6% of maximum Life per second",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Lich, на пути к «Eternal Life», 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Witch1": {
+          "name": "Infernalist",
+          "order": [
+            {
+              "nodeId": "32699",
+              "name": "Infernalist",
+              "distance": 0
+            },
+            {
+              "nodeId": "23880",
+              "name": "Minion Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "39470",
+              "name": "Minion Life",
+              "distance": 1
+            },
+            {
+              "nodeId": "24135",
+              "name": "Mana",
+              "distance": 1
+            },
+            {
+              "nodeId": "64379",
+              "name": "Spell Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "63484",
+              "name": "Cooldown Recovery Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "7793",
+              "name": "Life",
+              "distance": 1
+            },
+            {
+              "nodeId": "17754",
+              "name": "Loyal Hellhound",
+              "distance": 2
+            },
+            {
+              "nodeId": "13174",
+              "name": "Vassal of K'Tash",
+              "distance": 2
+            },
+            {
+              "nodeId": "34419",
+              "name": "Pyromantic Pact",
+              "distance": 2
+            },
+            {
+              "nodeId": "18348",
+              "name": "Altered Flesh",
+              "distance": 2
+            },
+            {
+              "nodeId": "25239",
+              "name": "Demonic Possession",
+              "distance": 2
+            },
+            {
+              "nodeId": "18158",
+              "name": "Infernal Covenant",
+              "distance": 2
+            },
+            {
+              "nodeId": "770",
+              "name": "Minion Revive Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "46016",
+              "name": "Life",
+              "distance": 3
+            },
+            {
+              "nodeId": "63894",
+              "name": "Spell Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "8854",
+              "name": "Life",
+              "distance": 3
+            },
+            {
+              "nodeId": "19482",
+              "name": "Life",
+              "distance": 3
+            },
+            {
+              "nodeId": "10694",
+              "name": "Loyal Pack",
+              "distance": 4
+            },
+            {
+              "nodeId": "24039",
+              "name": "Beidat's Hand",
+              "distance": 4
+            },
+            {
+              "nodeId": "61267",
+              "name": "Mastered Darkness",
+              "distance": 4
+            },
+            {
+              "nodeId": "46644",
+              "name": "Beidat's Will",
+              "distance": 4
+            },
+            {
+              "nodeId": "36564",
+              "name": "Beidat's Gaze",
+              "distance": 4
+            }
+          ]
+        },
+        "Witch2": {
+          "name": "Blood Mage",
+          "order": [
+            {
+              "nodeId": "59822",
+              "name": "Blood Mage",
+              "distance": 0
+            },
+            {
+              "nodeId": "8415",
+              "name": "Sanguimancy",
+              "distance": 1
+            },
+            {
+              "nodeId": "3165",
+              "name": "Life",
+              "distance": 2
+            },
+            {
+              "nodeId": "59342",
+              "name": "Life Leech",
+              "distance": 2
+            },
+            {
+              "nodeId": "47442",
+              "name": "Minion Damage",
+              "distance": 2
+            },
+            {
+              "nodeId": "62388",
+              "name": "Physical Damage",
+              "distance": 2
+            },
+            {
+              "nodeId": "30071",
+              "name": "Curse Effect",
+              "distance": 2
+            },
+            {
+              "nodeId": "30117",
+              "name": "Spell Critical Chance",
+              "distance": 2
+            },
+            {
+              "nodeId": "65518",
+              "name": "Dominion of Blood",
+              "distance": 3
+            },
+            {
+              "nodeId": "26282",
+              "name": "Blood Barbs",
+              "distance": 3
+            },
+            {
+              "nodeId": "27667",
+              "name": "Whispers of the Flesh",
+              "distance": 3
+            },
+            {
+              "nodeId": "26383",
+              "name": "Sunder the Flesh",
+              "distance": 3
+            },
+            {
+              "nodeId": "56162",
+              "name": "Grasping Wounds",
+              "distance": 3
+            },
+            {
+              "nodeId": "23416",
+              "name": "Vitality Siphon",
+              "distance": 3
+            },
+            {
+              "nodeId": "48551",
+              "name": "Life Leech",
+              "distance": 4
+            },
+            {
+              "nodeId": "50192",
+              "name": "Life",
+              "distance": 4
+            },
+            {
+              "nodeId": "31223",
+              "name": "Crimson Power",
+              "distance": 5
+            },
+            {
+              "nodeId": "52703",
+              "name": "Sanguine Tides",
+              "distance": 5
+            }
+          ]
+        },
+        "Witch3": {
+          "name": "Lich",
+          "order": [
+            {
+              "nodeId": "23710",
+              "name": "Necromancer",
+              "distance": 0
+            },
+            {
+              "nodeId": "2995",
+              "name": "Energy Shield if Consumed Power Charge",
+              "distance": 1
+            },
+            {
+              "nodeId": "39241",
+              "name": "Energy Shield",
+              "distance": 1
+            },
+            {
+              "nodeId": "62797",
+              "name": "Curse Area",
+              "distance": 1
+            },
+            {
+              "nodeId": "58751",
+              "name": "Energy Shield",
+              "distance": 1
+            },
+            {
+              "nodeId": "33141",
+              "name": "Life",
+              "distance": 1
+            },
+            {
+              "nodeId": "51142",
+              "name": "Mana",
+              "distance": 1
+            },
+            {
+              "nodeId": "2516",
+              "name": "Price of Power",
+              "distance": 2
+            },
+            {
+              "nodeId": "58932",
+              "name": "Eldritch Empowerment",
+              "distance": 2
+            },
+            {
+              "nodeId": "17788",
+              "name": "Crystalline Phylactery",
+              "distance": 2
+            },
+            {
+              "nodeId": "23352",
+              "name": "Rupture the Soul",
+              "distance": 2
+            },
+            {
+              "nodeId": "33570",
+              "name": "Soulless Form",
+              "distance": 2
+            },
+            {
+              "nodeId": "26085",
+              "name": "Necromantic Conduit",
+              "distance": 2
+            },
+            {
+              "nodeId": "8611",
+              "name": "Curse Area",
+              "distance": 3
+            },
+            {
+              "nodeId": "36696",
+              "name": "Life",
+              "distance": 3
+            },
+            {
+              "nodeId": "20772",
+              "name": "Mana",
+              "distance": 3
+            },
+            {
+              "nodeId": "59",
+              "name": "Incessant Cacophony",
+              "distance": 4
+            },
+            {
+              "nodeId": "28431",
+              "name": "Eternal Life",
+              "distance": 4
+            },
+            {
+              "nodeId": "2877",
+              "name": "Blackened Heart",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 3,
+      "className": "Ranger",
+      "startNodes": [
+        "50459"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "4891",
+          "name": "Intricate Sigils",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 21267.8,
+          "y": 7257.88,
+          "stats": "+1 Charm Slot 20% more Charm Charges gained",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Ritualist (класс Huntress), на пути к «Mind Phylacteries», 3 шагов от старта"
+        },
+        {
+          "nodeId": "7979",
+          "name": "Elemental Surge",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18536.8,
+          "y": 5093.42,
+          "stats": "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold S…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Amazon (класс Huntress), на пути к «Surging Avatar», 3 шагов от старта"
+        },
+        {
+          "nodeId": "9294",
+          "name": "Critical Strike",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18386,
+          "y": 5659.28,
+          "stats": "Chance to Hit with Attacks can exceed 100% Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Amazon (класс Huntress), на пути к «Penetrate», 3 шагов от старта"
+        },
+        {
+          "nodeId": "16433",
+          "name": "Path Seeker",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 16578.8,
+          "y": 6892.92,
+          "stats": "",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Pathfinder, на пути к «Traveller's Wisdom», 3 шагов от старта"
+        },
+        {
+          "nodeId": "24868",
+          "name": "Relentless Pursuit",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15435.6,
+          "y": 8114.23,
+          "stats": "Your speed is unaffected by Slows",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Pathfinder, на пути к «Running Assault», 3 шагов от старта"
+        },
+        {
+          "nodeId": "30233",
+          "name": "As the Whispers Demand",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 21533.2,
+          "y": 7093.73,
+          "stats": "Grants Skill: Ritual Sacrifice",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Ritualist (класс Huntress), на пути к «Devotion to the King», 3 шагов от старта"
+        },
+        {
+          "nodeId": "34785",
+          "name": "Unfurled Finger",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 20236,
+          "y": 7966.04,
+          "stats": "+1 Ring Slot",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Ritualist (класс Huntress), на пути к «Mystic Attunement», 3 шагов от старта"
+        },
+        {
+          "nodeId": "37336",
+          "name": "Avidity",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15478.8,
+          "y": 4710.73,
+          "stats": "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Deadeye, на пути к «Thrilling Chase», 3 шагов от старта"
+        },
+        {
+          "nodeId": "41401",
+          "name": "Vivid Stampede",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18294.9,
+          "y": 7530.9,
+          "stats": "Gain a Vivid Wisp for every 10 metres you move, up to a maximum of 3 Expend all Vivid Wisps to trigger Vivid Stampede when you Attack Grant…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Spirit Walker (класс Huntress), на пути к «The Catha's Guidance», 3 шагов от старта"
+        },
+        {
+          "nodeId": "42416",
+          "name": "Projectile Proximity Specialisation",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15039,
+          "y": 5140.94,
+          "stats": "",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Deadeye, на пути к «Endless Munitions», 3 шагов от старта"
+        },
+        {
+          "nodeId": "46070",
+          "name": "Primal Bounty",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 17900.9,
+          "y": 7778.17,
+          "stats": "Gain a Primal Owl Feather every 4 seconds, up to a maximum of 3 Expend an Owl Feather when you Dodge to trigger Primal Bounty Grants Skill:…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Spirit Walker (класс Huntress), на пути к «The Mhacha's Gift», 3 шагов от старта"
+        },
+        {
+          "nodeId": "55796",
+          "name": "Predatory Instinct",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18202.2,
+          "y": 5307,
+          "stats": "Reveal Weaknesses against Rare and Unique enemies 25% more damage against enemies with an Open Weakness",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Amazon (класс Huntress), на пути к «In for the Kill», 3 шагов от старта"
+        },
+        {
+          "nodeId": "59913",
+          "name": "Called Shots",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 14947.1,
+          "y": 5649.31,
+          "stats": "Grants Skill: Called Shots",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Deadeye, на пути к «Bullseye», 3 шагов от старта"
+        },
+        {
+          "nodeId": "62743",
+          "name": "Wild Protector",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18160.6,
+          "y": 7957.41,
+          "stats": "Grants Skill: Wild Protector",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Spirit Walker (класс Huntress), на пути к «The Mórrigan's Balance», 3 шагов от старта"
+        },
+        {
+          "nodeId": "28254",
+          "name": "Sacred Unity",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18337.6,
+          "y": 7044.71,
+          "stats": "Bear Spirit gains Embrace of the Wild Vivid Stags leap towards enemies Central Projectile of Owl Feather-Empowered Skills leaves a trail of…",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Spirit Walker (класс Huntress), 2 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Ranger1": {
+          "name": "Deadeye",
+          "order": [
+            {
+              "nodeId": "46990",
+              "name": "Deadeye",
+              "distance": 0
+            },
+            {
+              "nodeId": "39723",
+              "name": "Projectile Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "61461",
+              "name": "Projectile Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "3987",
+              "name": "Skill Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "24295",
+              "name": "Frenzy Charge Duration",
+              "distance": 1
+            },
+            {
+              "nodeId": "49165",
+              "name": "Mark Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "30",
+              "name": "Gathering Winds",
+              "distance": 2
+            },
+            {
+              "nodeId": "5817",
+              "name": "Mirage Deadeye",
+              "distance": 2
+            },
+            {
+              "nodeId": "37336",
+              "name": "Avidity",
+              "distance": 2
+            },
+            {
+              "nodeId": "59913",
+              "name": "Called Shots",
+              "distance": 2
+            },
+            {
+              "nodeId": "42416",
+              "name": "Projectile Proximity Specialisation",
+              "distance": 2
+            },
+            {
+              "nodeId": "29871",
+              "name": "Mark Effect",
+              "distance": 3
+            },
+            {
+              "nodeId": "35801",
+              "name": "Frenzy Charge Duration",
+              "distance": 3
+            },
+            {
+              "nodeId": "46854",
+              "name": "Projectile Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "23508",
+              "name": "Thrilling Chase",
+              "distance": 4
+            },
+            {
+              "nodeId": "24226",
+              "name": "Bullseye",
+              "distance": 4
+            },
+            {
+              "nodeId": "12033",
+              "name": "Endless Munitions",
+              "distance": 4
+            }
+          ]
+        },
+        "Ranger2": {
+          "name": null,
+          "order": [
+            {
+              "nodeId": "24665",
+              "name": "Ranger2 (orbit 6, index 27)",
+              "distance": 0
+            },
+            {
+              "nodeId": "33201",
+              "name": "Ranger2 (orbit 3, index 9)",
+              "distance": 1
+            },
+            {
+              "nodeId": "34963",
+              "name": "Ranger2 (orbit 4, index 23)",
+              "distance": 1
+            },
+            {
+              "nodeId": "21719",
+              "name": "Ranger2 (orbit 4, index 34)",
+              "distance": 1
+            },
+            {
+              "nodeId": "14957",
+              "name": "Ranger2 (orbit 6, index 22)",
+              "distance": 1
+            },
+            {
+              "nodeId": "42936",
+              "name": "Ranger2 (orbit 6, index 33)",
+              "distance": 1
+            },
+            {
+              "nodeId": "7336",
+              "name": "Ranger2 (orbit 0, index 0)",
+              "distance": 2
+            },
+            {
+              "nodeId": "11023",
+              "name": "Ranger2 (orbit 4, index 16)",
+              "distance": 2
+            },
+            {
+              "nodeId": "30837",
+              "name": "Ranger2 (orbit 4, index 43)",
+              "distance": 2
+            },
+            {
+              "nodeId": "48655",
+              "name": "Ranger2 (orbit 6, index 16)",
+              "distance": 2
+            },
+            {
+              "nodeId": "2373",
+              "name": "Ranger2 (orbit 6, index 40)",
+              "distance": 2
+            },
+            {
+              "nodeId": "47937",
+              "name": "Ranger2 (orbit 6, index 10)",
+              "distance": 3
+            },
+            {
+              "nodeId": "9529",
+              "name": "Ranger2 (orbit 6, index 46)",
+              "distance": 3
+            },
+            {
+              "nodeId": "5363",
+              "name": "Ranger2 (orbit 7, index 20)",
+              "distance": 3
+            },
+            {
+              "nodeId": "43835",
+              "name": "Ranger2 (orbit 6, index 3)",
+              "distance": 4
+            },
+            {
+              "nodeId": "50878",
+              "name": "Ranger2 (orbit 6, index 52)",
+              "distance": 4
+            },
+            {
+              "nodeId": "55373",
+              "name": "Ranger2 (orbit 7, index 0)",
+              "distance": 4
+            }
+          ]
+        },
+        "Ranger3": {
+          "name": "Pathfinder",
+          "order": [
+            {
+              "nodeId": "1583",
+              "name": "Pathfinder",
+              "distance": 0
+            },
+            {
+              "nodeId": "16",
+              "name": "Life Flask Charges",
+              "distance": 1
+            },
+            {
+              "nodeId": "12183",
+              "name": "Passive Points",
+              "distance": 1
+            },
+            {
+              "nodeId": "39292",
+              "name": "Evasion",
+              "distance": 1
+            },
+            {
+              "nodeId": "49503",
+              "name": "Mana Flask Charges",
+              "distance": 1
+            },
+            {
+              "nodeId": "14508",
+              "name": "Poison Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "9798",
+              "name": "Skill Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "40",
+              "name": "Sustainable Practices",
+              "distance": 2
+            },
+            {
+              "nodeId": "16433",
+              "name": "Path Seeker",
+              "distance": 2
+            },
+            {
+              "nodeId": "41619",
+              "name": "Enduring Elixirs",
+              "distance": 2
+            },
+            {
+              "nodeId": "57141",
+              "name": "Brew Concoction",
+              "distance": 2
+            },
+            {
+              "nodeId": "29074",
+              "name": "Overwhelming Toxicity",
+              "distance": 2
+            },
+            {
+              "nodeId": "24868",
+              "name": "Relentless Pursuit",
+              "distance": 2
+            },
+            {
+              "nodeId": "36676",
+              "name": "Passive Points",
+              "distance": 3
+            },
+            {
+              "nodeId": "33736",
+              "name": "Skill Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "46454",
+              "name": "Traveller's Wisdom",
+              "distance": 4
+            },
+            {
+              "nodeId": "61991",
+              "name": "Running Assault",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 4,
+      "className": "Duelist",
+      "startNodes": [
+        "50986"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "635",
+          "name": "Lessons in War",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 567.815,
+          "y": 15644.8,
+          "stats": "Select a Skill learned from your time with a Warband Enables a set of passives associated with the selected Skill",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Master at Arms, на пути к «Deadly Current», 3 шагов от старта"
+        },
+        {
+          "nodeId": "3704",
+          "name": "Witchbane",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -7039.8,
+          "y": 19507,
+          "stats": "Enemies have Maximum Concentration equal to 30% of their Maximum Life Break enemy Concentration on Hit equal to 100% of Damage Dealt Enemie…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Witchhunter (класс Mercenary), на пути к «No Mercy», 3 шагов от старта"
+        },
+        {
+          "nodeId": "11641",
+          "name": "Essence of Virtue",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5109.53,
+          "y": 19307.2,
+          "stats": "Grants Skill: Virtuous Barrier",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Gemling Legionnaire (класс Mercenary), на пути к «Advanced Thaumaturgy», 3 шагов от старта"
+        },
+        {
+          "nodeId": "15044",
+          "name": "A Solid Plan",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -6402.59,
+          "y": 17088.3,
+          "stats": "Persistent Buffs have 50% less Reservation",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician (класс Mercenary), на пути к «Whoever Pays Best», 3 шагов от старта"
+        },
+        {
+          "nodeId": "30726",
+          "name": "Formative Years",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 1436.44,
+          "y": 15927.2,
+          "stats": "Select a clever trick learned in your youth",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Master at Arms, на пути к «Traditions of Combat», 3 шагов от старта"
+        },
+        {
+          "nodeId": "30996",
+          "name": "Gem Studded",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -3901.02,
+          "y": 19309.9,
+          "stats": "For each colour of Socketed Support Gem that is most numerous, gain: •Red: Hits against you have no Critical Damage Bonus •Blue: Skills hav…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Gemling Legionnaire (класс Mercenary), на пути к «Thaumaturgical Infusion», 3 шагов от старта"
+        },
+        {
+          "nodeId": "36189",
+          "name": "Bannerlord",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -941.095,
+          "y": 17982.9,
+          "stats": "",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Knight, на пути к «Lead the Crusade», 3 шагов от старта"
+        },
+        {
+          "nodeId": "37523",
+          "name": "Cannons, Ready!",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -4963.23,
+          "y": 17400.8,
+          "stats": "+1 to maximum number of Summoned Totems Skills used by Totems have 30% more Skill Speed Totems only use Skills when you fire an Attack Proj…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician (класс Mercenary), на пути к «Strategic Embankments», 3 шагов от старта"
+        },
+        {
+          "nodeId": "38601",
+          "name": "Obsessive Rituals",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -6504.86,
+          "y": 19467.3,
+          "stats": "50% less Armour and Evasion Rating Grants Skill: Sorcery Ward",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Witchhunter (класс Mercenary), на пути к «Ceremonial Ablution», 3 шагов от старта"
+        },
+        {
+          "nodeId": "39210",
+          "name": "Honourbound",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -681.145,
+          "y": 17194.4,
+          "stats": "Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence Gain 4 Valour per 10 Glory consumed Grants Skill: Honourbo…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Knight, на пути к «Oathsworn», 3 шагов от старта"
+        },
+        {
+          "nodeId": "44371",
+          "name": "Polish That Gear",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5552.04,
+          "y": 16858.6,
+          "stats": "Gain Deflection Rating equal to 20% of Armour Gain 100% of Evasion Rating as extra Ailment Threshold",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician (класс Mercenary), на пути к «Stay Light, Use Cover», 3 шагов от старта"
+        },
+        {
+          "nodeId": "44746",
+          "name": "Suppressing Fire",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -6008.35,
+          "y": 16859.6,
+          "stats": "40% more Immobilisation buildup",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician (класс Mercenary), на пути к «Right Where We Want Them», 3 шагов от старта"
+        },
+        {
+          "nodeId": "50042",
+          "name": "Manifold Master",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2381.89,
+          "y": 15524.8,
+          "stats": "Gain an additional Weapon Set Select 1 free Weapon Mastery for each Weapon Set Martial Weapons have 20% reduced Attribute Requirements 6 Pa…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Master at Arms, на пути к «Weapon Mastery: Malice», 3 шагов от старта"
+        },
+        {
+          "nodeId": "53108",
+          "name": "Adaptive Capability",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -3664.91,
+          "y": 19544.8,
+          "stats": "Attribute Requirements of Gems can be satisified by your highest Attribute",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Gemling Legionnaire (класс Mercenary), на пути к «Enhanced Effectiveness», 3 шагов от старта"
+        },
+        {
+          "nodeId": "61973",
+          "name": "Pitiless Killer",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -7583.45,
+          "y": 19467.3,
+          "stats": "Culling Strike",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Witchhunter (класс Mercenary), на пути к «Judge, Jury, and Executioner», 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Duelist1": {
+          "name": "Master at Arms",
+          "order": [
+            {
+              "nodeId": "62386",
+              "name": "Master at Arms",
+              "distance": 0
+            },
+            {
+              "nodeId": "45394",
+              "name": "Armour and Evasion",
+              "distance": 1
+            },
+            {
+              "nodeId": "34463",
+              "name": "Passive Points",
+              "distance": 1
+            },
+            {
+              "nodeId": "42459",
+              "name": "Attack Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "50042",
+              "name": "Manifold Master",
+              "distance": 2
+            },
+            {
+              "nodeId": "635",
+              "name": "Lessons in War",
+              "distance": 2
+            },
+            {
+              "nodeId": "30726",
+              "name": "Formative Years",
+              "distance": 2
+            },
+            {
+              "nodeId": "13437",
+              "name": "Weapon Mastery: Conviction",
+              "distance": 3
+            },
+            {
+              "nodeId": "18262",
+              "name": "Weapon Mastery: Consideration",
+              "distance": 3
+            },
+            {
+              "nodeId": "46444",
+              "name": "Weapon Mastery: Determination",
+              "distance": 3
+            },
+            {
+              "nodeId": "9029",
+              "name": "The Storm Lord",
+              "distance": 3
+            },
+            {
+              "nodeId": "29066",
+              "name": "From the Ashes",
+              "distance": 3
+            },
+            {
+              "nodeId": "54987",
+              "name": "One with Winter",
+              "distance": 3
+            },
+            {
+              "nodeId": "56149",
+              "name": "Warband: Fighting",
+              "distance": 3
+            },
+            {
+              "nodeId": "2714",
+              "name": "Warband: Training",
+              "distance": 3
+            },
+            {
+              "nodeId": "5252",
+              "name": "Lightning Strikes",
+              "distance": 3
+            },
+            {
+              "nodeId": "15479",
+              "name": "Heat Mirage",
+              "distance": 3
+            },
+            {
+              "nodeId": "26959",
+              "name": "Avalanche",
+              "distance": 3
+            },
+            {
+              "nodeId": "8478",
+              "name": "Weapon Mastery: Malice",
+              "distance": 3
+            },
+            {
+              "nodeId": "32805",
+              "name": "Weapon Mastery: Ruin",
+              "distance": 3
+            },
+            {
+              "nodeId": "49122",
+              "name": "Weapon Mastery: Pinpoint",
+              "distance": 3
+            },
+            {
+              "nodeId": "18378",
+              "name": "Weapon Mastery: Bombardment",
+              "distance": 3
+            },
+            {
+              "nodeId": "15234",
+              "name": "Molten Offering",
+              "distance": 3
+            },
+            {
+              "nodeId": "38214",
+              "name": "Mountain's Favour",
+              "distance": 3
+            },
+            {
+              "nodeId": "62321",
+              "name": "Tsoatha's Blessing",
+              "distance": 3
+            },
+            {
+              "nodeId": "65349",
+              "name": "Warband: Introduction",
+              "distance": 3
+            },
+            {
+              "nodeId": "1276",
+              "name": "Armour and Evasion",
+              "distance": 3
+            },
+            {
+              "nodeId": "27144",
+              "name": "Attack Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "2349",
+              "name": "Deadly Current",
+              "distance": 3
+            },
+            {
+              "nodeId": "36093",
+              "name": "Warband: Mastery",
+              "distance": 3
+            },
+            {
+              "nodeId": "40578",
+              "name": "Myriad Flurry",
+              "distance": 3
+            },
+            {
+              "nodeId": "52449",
+              "name": "Forged in Pain",
+              "distance": 3
+            },
+            {
+              "nodeId": "57008",
+              "name": "Defensive Styles",
+              "distance": 4
+            },
+            {
+              "nodeId": "34566",
+              "name": "Traditions of Combat",
+              "distance": 4
+            },
+            {
+              "nodeId": "37",
+              "name": "Maraketh Artefacts",
+              "distance": 5
+            },
+            {
+              "nodeId": "1718",
+              "name": "Vaal Artefacts",
+              "distance": 5
+            },
+            {
+              "nodeId": "49874",
+              "name": "Karui Artefacts",
+              "distance": 5
+            }
+          ]
+        },
+        "Duelist2": {
+          "name": "Knight",
+          "order": [
+            {
+              "nodeId": "39383",
+              "name": "Knight",
+              "distance": 0
+            },
+            {
+              "nodeId": "3731",
+              "name": "Banner Duration",
+              "distance": 1
+            },
+            {
+              "nodeId": "55891",
+              "name": "Armour and Evasion",
+              "distance": 1
+            },
+            {
+              "nodeId": "60949",
+              "name": "Glory Generation",
+              "distance": 1
+            },
+            {
+              "nodeId": "19198",
+              "name": "Block",
+              "distance": 1
+            },
+            {
+              "nodeId": "15395",
+              "name": "Companion Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "7040",
+              "name": "Glorious Entrance",
+              "distance": 2
+            },
+            {
+              "nodeId": "36189",
+              "name": "Bannerlord",
+              "distance": 2
+            },
+            {
+              "nodeId": "39210",
+              "name": "Honourbound",
+              "distance": 2
+            },
+            {
+              "nodeId": "60095",
+              "name": "Righteous Bastion",
+              "distance": 2
+            },
+            {
+              "nodeId": "52006",
+              "name": "Esteemed Mentor",
+              "distance": 2
+            },
+            {
+              "nodeId": "30474",
+              "name": "Banner Area",
+              "distance": 3
+            },
+            {
+              "nodeId": "60122",
+              "name": "Armour and Evasion",
+              "distance": 3
+            },
+            {
+              "nodeId": "62406",
+              "name": "Glory Generation",
+              "distance": 3
+            },
+            {
+              "nodeId": "14460",
+              "name": "Oathsworn",
+              "distance": 4
+            },
+            {
+              "nodeId": "52121",
+              "name": "Lead the Crusade",
+              "distance": 4
+            }
+          ]
+        },
+        "Duelist3": {
+          "name": null,
+          "order": [
+            {
+              "nodeId": "10889",
+              "name": "Duelist3 (orbit 6, index 36)",
+              "distance": 0
+            },
+            {
+              "nodeId": "35088",
+              "name": "Duelist3 (orbit 5, index 28)",
+              "distance": 1
+            },
+            {
+              "nodeId": "2375",
+              "name": "Duelist3 (orbit 5, index 34)",
+              "distance": 1
+            },
+            {
+              "nodeId": "47676",
+              "name": "Duelist3 (orbit 5, index 38)",
+              "distance": 1
+            },
+            {
+              "nodeId": "33436",
+              "name": "Duelist3 (orbit 5, index 44)",
+              "distance": 1
+            },
+            {
+              "nodeId": "62573",
+              "name": "Duelist3 (orbit 6, index 30)",
+              "distance": 1
+            },
+            {
+              "nodeId": "467",
+              "name": "Duelist3 (orbit 6, index 42)",
+              "distance": 1
+            },
+            {
+              "nodeId": "429",
+              "name": "Duelist3 (orbit 3, index 10)",
+              "distance": 2
+            },
+            {
+              "nodeId": "16700",
+              "name": "Duelist3 (orbit 3, index 14)",
+              "distance": 2
+            },
+            {
+              "nodeId": "48446",
+              "name": "Duelist3 (orbit 4, index 24)",
+              "distance": 2
+            },
+            {
+              "nodeId": "43326",
+              "name": "Duelist3 (orbit 4, index 48)",
+              "distance": 2
+            },
+            {
+              "nodeId": "40548",
+              "name": "Duelist3 (orbit 6, index 24)",
+              "distance": 2
+            },
+            {
+              "nodeId": "3610",
+              "name": "Duelist3 (orbit 6, index 48)",
+              "distance": 2
+            },
+            {
+              "nodeId": "3198",
+              "name": "Duelist3 (orbit 6, index 19)",
+              "distance": 3
+            },
+            {
+              "nodeId": "42683",
+              "name": "Duelist3 (orbit 6, index 53)",
+              "distance": 3
+            },
+            {
+              "nodeId": "36503",
+              "name": "Duelist3 (orbit 6, index 13)",
+              "distance": 4
+            },
+            {
+              "nodeId": "27311",
+              "name": "Duelist3 (orbit 6, index 60)",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 5,
+      "className": "Shadow",
+      "startNodes": [
+        "44683"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "8143",
+          "name": "Lead me through Grace...",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15015.2,
+          "y": -4547.39,
+          "stats": "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour +1 to Spirit for every 20 Evasion Rating on Equipped Body Armour Cannot…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Invoker (класс Monk), на пути к «...and Protect me from Harm», 3 шагов от старта"
+        },
+        {
+          "nodeId": "12799",
+          "name": "Reaper's Touch",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 12930.8,
+          "y": -11261.7,
+          "stats": "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies 15% more Damage against Rare and Unique enemies",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Assassin, на пути к «Soul Collector», 3 шагов от старта"
+        },
+        {
+          "nodeId": "18826",
+          "name": "Order of the Keepers",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18308.8,
+          "y": -4140.01,
+          "stats": "Grants Skill: Keeper of the Flame",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Acolyte of Chayula (класс Monk), на пути к «Shared Teachings», 3 шагов от старта"
+        },
+        {
+          "nodeId": "19370",
+          "name": "Hollow Focus Technique",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15084.7,
+          "y": -6904.12,
+          "stats": "Grants Skill: Hollow Focus",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Martial Artist (класс Monk), на пути к «Hollow Resonance Technique», 3 шагов от старта"
+        },
+        {
+          "nodeId": "19530",
+          "name": "First Blood",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 13327.5,
+          "y": -10281.2,
+          "stats": "Grants Skill: Bloodstalker",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Assassin, на пути к «Dark Fortune», 3 шагов от старта"
+        },
+        {
+          "nodeId": "23587",
+          "name": "I am the Blizzard...",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15194.1,
+          "y": -3723.24,
+          "stats": "Gain 15% of Damage as Extra Cold Damage On Freezing Enemies create Chilled Ground",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Invoker (класс Monk), на пути к «...and I Shall Rage», 3 шагов от старта"
+        },
+        {
+          "nodeId": "27091",
+          "name": "Stolen Sight",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 11408.4,
+          "y": -9647.18,
+          "stats": "Enemies Blinded by you have 30% reduced Critical Hit Chance You have Stolen Sight while a Blinded enemy is in your Presence",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infiltrator, на пути к «Perfect Crime», 3 шагов от старта"
+        },
+        {
+          "nodeId": "34817",
+          "name": "Herald of the Dreamer",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 17540.7,
+          "y": -5885.55,
+          "stats": "Grants Skill: Herald of Chayula",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Acolyte of Chayula (класс Monk), на пути к «Archon of Chayula», 3 шагов от старта"
+        },
+        {
+          "nodeId": "38263",
+          "name": "Target: The Lord's Labyrinth",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 11979,
+          "y": -7380.98,
+          "stats": "You secretly entered the Lord's Labyrinth, taking its defences for your own: • Trigger Dart Traps when one of your Hazards detonate Grants …",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infiltrator, на пути к «The Grand Heist», 3 шагов от старта"
+        },
+        {
+          "nodeId": "41751",
+          "name": "Martial Adept",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15141.9,
+          "y": -6167.62,
+          "stats": "When you gain Combo, gain an additional Combo -0.2 seconds to current Energy Shield Recharge delay per Combo expended when using Skills",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Martial Artist (класс Monk), на пути к «Martial Master», 3 шагов от старта"
+        },
+        {
+          "nodeId": "50098",
+          "name": "Waking Dream",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 17736.3,
+          "y": -4759.24,
+          "stats": "Grants Skill: Into the Breach",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Acolyte of Chayula (класс Monk), на пути к «Threads of Chaos», 3 шагов от старта"
+        },
+        {
+          "nodeId": "63713",
+          "name": "Sunder my Enemies...",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15988.4,
+          "y": -2861.74,
+          "stats": "Critical Hits ignore non-negative Enemy Monster Elemental Resistances",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Invoker (класс Monk), на пути к «...and Scatter Them to the Winds», 3 шагов от старта"
+        },
+        {
+          "nodeId": "48198",
+          "name": "Step Like Mist",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2381.48,
+          "y": -1222.15,
+          "stats": "4% increased Movement Speed 15% increased Mana Regeneration Rate +5 to Dexterity and Intelligence",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Shadow, на пути к «Life from Death», 5 шагов от старта"
+        },
+        {
+          "nodeId": "49220",
+          "name": "Flow Like Water",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2243.98,
+          "y": -1446.94,
+          "stats": "8% increased Skill Speed +5 to Dexterity and Intelligence",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Shadow, на пути к «Crashing Wave», 5 шагов от старта"
+        },
+        {
+          "nodeId": "1053",
+          "name": "Prospero's Blade",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 13108,
+          "y": -10772.3,
+          "stats": "Unlocks: Soul Contracts Unique Bosses drop Prospero's Coins when slain You can equip up to 2 Prospero's Coins",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Assassin, 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Shadow1": {
+          "name": "Assassin",
+          "order": [
+            {
+              "nodeId": "5162",
+              "name": "Assassin",
+              "distance": 0
+            },
+            {
+              "nodeId": "42596",
+              "name": "Poison Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "33215",
+              "name": "Mark Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "10414",
+              "name": "Darkness Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "43404",
+              "name": "Damage against Unique Targets",
+              "distance": 1
+            },
+            {
+              "nodeId": "25344",
+              "name": "Reduced Enemy Detection Range",
+              "distance": 1
+            },
+            {
+              "nodeId": "49159",
+              "name": "Critical Hits against Unique Targets",
+              "distance": 1
+            },
+            {
+              "nodeId": "12799",
+              "name": "Reaper's Touch",
+              "distance": 2
+            },
+            {
+              "nodeId": "22050",
+              "name": "Lethal Venom",
+              "distance": 2
+            },
+            {
+              "nodeId": "20159",
+              "name": "Marked for Death",
+              "distance": 2
+            },
+            {
+              "nodeId": "1053",
+              "name": "Prospero's Blade",
+              "distance": 2
+            },
+            {
+              "nodeId": "11312",
+              "name": "Into the Shadows",
+              "distance": 2
+            },
+            {
+              "nodeId": "19530",
+              "name": "First Blood",
+              "distance": 2
+            },
+            {
+              "nodeId": "36460",
+              "name": "Life and Mana on Kill",
+              "distance": 3
+            },
+            {
+              "nodeId": "40007",
+              "name": "Movement Speed while Stealthed",
+              "distance": 3
+            },
+            {
+              "nodeId": "30998",
+              "name": "Ambush Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "29307",
+              "name": "Soul Collector",
+              "distance": 4
+            },
+            {
+              "nodeId": "63282",
+              "name": "Dark Fortune",
+              "distance": 4
+            }
+          ]
+        },
+        "Shadow2": {
+          "name": "Infiltrator",
+          "order": [
+            {
+              "nodeId": "45406",
+              "name": "Infiltrator",
+              "distance": 0
+            },
+            {
+              "nodeId": "36668",
+              "name": "Cooldown Recovery Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "56451",
+              "name": "Hazard Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "1894",
+              "name": "Blind Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "30803",
+              "name": "Detonator Area",
+              "distance": 1
+            },
+            {
+              "nodeId": "13317",
+              "name": "Runic Ward",
+              "distance": 1
+            },
+            {
+              "nodeId": "4991",
+              "name": "Impale Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "38263",
+              "name": "Target: The Lord's Labyrinth",
+              "distance": 2
+            },
+            {
+              "nodeId": "29322",
+              "name": "Target: Maligaro's Workshop",
+              "distance": 2
+            },
+            {
+              "nodeId": "15622",
+              "name": "Target: Cadigan's Forge",
+              "distance": 2
+            },
+            {
+              "nodeId": "27091",
+              "name": "Stolen Sight",
+              "distance": 2
+            },
+            {
+              "nodeId": "52001",
+              "name": "Leave No Trace",
+              "distance": 2
+            },
+            {
+              "nodeId": "58418",
+              "name": "Expert Planning",
+              "distance": 2
+            },
+            {
+              "nodeId": "43555",
+              "name": "Hazard Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "60377",
+              "name": "Shade Life",
+              "distance": 3
+            },
+            {
+              "nodeId": "49902",
+              "name": "Runic Ward",
+              "distance": 3
+            },
+            {
+              "nodeId": "37563",
+              "name": "Impale Effect",
+              "distance": 3
+            },
+            {
+              "nodeId": "42151",
+              "name": "The Grand Heist",
+              "distance": 4
+            },
+            {
+              "nodeId": "1226",
+              "name": "Perfect Crime",
+              "distance": 4
+            }
+          ]
+        },
+        "Shadow3": {
+          "name": null,
+          "order": [
+            {
+              "nodeId": "50198",
+              "name": "Shadow3 (orbit 6, index 9)",
+              "distance": 0
+            },
+            {
+              "nodeId": "37921",
+              "name": "Shadow3 (orbit 4, index 2)",
+              "distance": 1
+            },
+            {
+              "nodeId": "62818",
+              "name": "Shadow3 (orbit 4, index 7)",
+              "distance": 1
+            },
+            {
+              "nodeId": "6971",
+              "name": "Shadow3 (orbit 4, index 12)",
+              "distance": 1
+            },
+            {
+              "nodeId": "38102",
+              "name": "Shadow3 (orbit 6, index 4)",
+              "distance": 1
+            },
+            {
+              "nodeId": "13794",
+              "name": "Shadow3 (orbit 6, index 15)",
+              "distance": 1
+            },
+            {
+              "nodeId": "30024",
+              "name": "Shadow3 (orbit 2, index 1)",
+              "distance": 2
+            },
+            {
+              "nodeId": "64016",
+              "name": "Shadow3 (orbit 4, index 21)",
+              "distance": 2
+            },
+            {
+              "nodeId": "30145",
+              "name": "Shadow3 (orbit 4, index 66)",
+              "distance": 2
+            },
+            {
+              "nodeId": "59432",
+              "name": "Shadow3 (orbit 6, index 20)",
+              "distance": 2
+            },
+            {
+              "nodeId": "45769",
+              "name": "Shadow3 (orbit 6, index 69)",
+              "distance": 2
+            },
+            {
+              "nodeId": "2357",
+              "name": "Shadow3 (orbit 4, index 28)",
+              "distance": 3
+            },
+            {
+              "nodeId": "42657",
+              "name": "Shadow3 (orbit 6, index 27)",
+              "distance": 3
+            },
+            {
+              "nodeId": "48915",
+              "name": "Shadow3 (orbit 6, index 63)",
+              "distance": 3
+            },
+            {
+              "nodeId": "12504",
+              "name": "Shadow3 (orbit 4, index 42)",
+              "distance": 4
+            },
+            {
+              "nodeId": "28353",
+              "name": "Shadow3 (orbit 6, index 35)",
+              "distance": 4
+            },
+            {
+              "nodeId": "9707",
+              "name": "Shadow3 (orbit 6, index 54)",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 6,
+      "className": "Templar",
+      "startNodes": [
+        "61525"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "5571",
+          "name": "The Unseen Path",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21908.3,
+          "y": -1798.32,
+          "stats": "Walk the Paths Not Taken",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle (класс Druid), на пути к «Entwined Realities», 3 шагов от старта"
+        },
+        {
+          "nodeId": "34313",
+          "name": "The Lesser Harm",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21908.3,
+          "y": -3157.38,
+          "stats": "Enemy Critical Hit Chance against you is Unlucky Damage of Enemies Hitting you is Unlucky",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle (класс Druid), на пути к «Forced Outcome», 3 шагов от старта"
+        },
+        {
+          "nodeId": "56933",
+          "name": "Druidic Champion",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18771.8,
+          "y": -2394.41,
+          "stats": "Every 2 Rage also grants 1% more Spell damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman (класс Druid), на пути к «Furious Wellspring», 3 шагов от старта"
+        },
+        {
+          "nodeId": "58646",
+          "name": "Reactive Growth",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18567.2,
+          "y": -2394.45,
+          "stats": "Adapt to the highest Elemental Damage Type of each Hit you take 10% less Elemental Damage taken 10% less Damage taken of each Elemental Dam…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman (класс Druid), на пути к «Avatar of Evolution», 3 шагов от старта"
+        },
+        {
+          "nodeId": "62523",
+          "name": "Turning of the Seasons",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18297,
+          "y": -2394.44,
+          "stats": "Gain 10% of Damage as Extra Damage of a random Element Enemies in your Presence have Exposure",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman (класс Druid), на пути к «Bringer of the Apocalypse», 3 шагов от старта"
+        },
+        {
+          "nodeId": "6898",
+          "name": "Relentless Vindicator",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2774.38,
+          "y": -1070.72,
+          "stats": "15% increased Stun Threshold if you've been Stunned Recently 10% increased Damage +5 to Strength and Intelligence",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Templar, на пути к «Resilient Soul», 5 шагов от старта"
+        },
+        {
+          "nodeId": "28950",
+          "name": "Devoted Protector",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2308.21,
+          "y": -1862.64,
+          "stats": "15% increased Armour +15% of Armour also applies to Elemental Damage 10% faster start of Energy Shield Recharge +5 to Strength and Intellig…",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Templar, на пути к «Radial Force», 5 шагов от старта"
+        },
+        {
+          "nodeId": "4197",
+          "name": "Converging Paths",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20970.1,
+          "y": -2587.38,
+          "stats": "Grants Skill: Moment of Vulnerability",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle (класс Druid), 3 шагов от старта"
+        },
+        {
+          "nodeId": "16204",
+          "name": "Sacred Flow",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20048.9,
+          "y": -3366.88,
+          "stats": "+40 to Spirit for each of your empty Charm slots",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman (класс Druid), 3 шагов от старта"
+        },
+        {
+          "nodeId": "30904",
+          "name": "Harmony Within",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21437.2,
+          "y": -2474.27,
+          "stats": "Hit damage is taken from Mana before Life if your current Mana is higher than your current Life 15% less maximum Life 15% less maximum Mana",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle (класс Druid), 3 шагов от старта"
+        },
+        {
+          "nodeId": "37782",
+          "name": "Fateful Vision",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20970.1,
+          "y": -2359.33,
+          "stats": "Grants Skill: Align Fate",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle (класс Druid), 3 шагов от старта"
+        },
+        {
+          "nodeId": "42253",
+          "name": "Wisdom of the Maji",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -19751.6,
+          "y": -2934.42,
+          "stats": "Gain the benefits of Bonded modifiers on Runes and Idols",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman (класс Druid), 3 шагов от старта"
+        },
+        {
+          "nodeId": "52374",
+          "name": "Unnamed Heartwood",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21437.2,
+          "y": -2913.72,
+          "stats": "+1 to maximum number of Summoned Totems Totems die 6 seconds after their Life is reduced to 0 50% increased Cost Efficiency of Skills used …",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle (класс Druid), 3 шагов от старта"
+        },
+        {
+          "nodeId": "49547",
+          "name": "Scarred Faith",
+          "isNotable": false,
+          "isKeystone": true,
+          "x": -4997.46,
+          "y": -3305.76,
+          "stats": "5% of Physical Damage prevented Recouped as Energy Shield per monster Power Energy Shield does not Recharge You cannot Recover Energy Shiel…",
+          "distance": 9,
+          "reason": "кейстоун, зона класса Templar, 9 шагов от старта"
+        },
+        {
+          "nodeId": "28745",
+          "name": "Bringer of the Apocalypse",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18302.1,
+          "y": -3694.04,
+          "stats": "Grants Skill: Apocalypse",
+          "distance": 5,
+          "reason": "заметная нода, восхождение Shaman (класс Druid), 5 шагов от старта"
+        }
+      ],
+      "ascendancy": {}
+    },
+    {
+      "classId": 7,
+      "className": "Warrior",
+      "startNodes": [
+        "47175"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "9988",
+          "name": "Smith's Masterwork",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20817.8,
+          "y": 7459.09,
+          "stats": "Can only use a Normal Body Armour +200 to Armour for each Connected Notable Passive Skill Allocated",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Smith of Kitava, на пути к «Internal Layer», 2 шагов от старта"
+        },
+        {
+          "nodeId": "23005",
+          "name": "Renly's Training",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20376.1,
+          "y": 5090.69,
+          "stats": "Gain 35% Base Chance to Block from Equipped Shield instead of the Shield's value",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer, на пути к «Turtle Charm», 3 шагов от старта"
+        },
+        {
+          "nodeId": "39411",
+          "name": "Answered Call",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20833.7,
+          "y": 4441.1,
+          "stats": "+1 to maximum number of Summoned Totems Trigger Ancestral Spirits when you Summon a Totem Grants Skill: Ancestral Spirits",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer, на пути к «Wooden Wall», 3 шагов от старта"
+        },
+        {
+          "nodeId": "42275",
+          "name": "Earthbreaker",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18084.8,
+          "y": 3412.2,
+          "stats": "35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan, на пути к «Ancestral Empowerment», 3 шагов от старта"
+        },
+        {
+          "nodeId": "57959",
+          "name": "Coal Stoker",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21954.6,
+          "y": 6074.6,
+          "stats": "Modifiers to Fire Resistance also grant Cold and Lightning Resistance at 50% of their value",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava, на пути к «Forged in Flame», 3 шагов от старта"
+        },
+        {
+          "nodeId": "58704",
+          "name": "Anvil's Weight",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21155.2,
+          "y": 4441.1,
+          "stats": "Break Armour equal to 10% of Hit Damage dealt",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer, на пути к «Imploding Impacts», 3 шагов от старта"
+        },
+        {
+          "nodeId": "59372",
+          "name": "Crushing Impacts",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -17718,
+          "y": 4045.96,
+          "stats": "25% more Damage against Heavy Stunned Enemies Your Hits are Crushing Blows",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan, на пути к «Mountain Splitter», 3 шагов от старта"
+        },
+        {
+          "nodeId": "60634",
+          "name": "Colossal Capacity",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18392.8,
+          "y": 4012.69,
+          "stats": "Carry a Chest which adds 20 Inventory Slots",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan, на пути к «Hulking Form», 3 шагов от старта"
+        },
+        {
+          "nodeId": "5710",
+          "name": "Brutal",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2864.47,
+          "y": 1160.02,
+          "stats": "10% increased Stun Buildup 16% increased Melee Damage +10 to Strength",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Warrior, на пути к «Sturdy Metal», 5 шагов от старта"
+        },
+        {
+          "nodeId": "7721",
+          "name": "Relentless",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2437.85,
+          "y": 1899.76,
+          "stats": "15% increased Armour Regenerate 0.5% of maximum Life per second +10 to Strength",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Warrior, на пути к «Titan's Determination», 5 шагов от старта"
+        },
+        {
+          "nodeId": "110",
+          "name": "Internal Layer",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21471,
+          "y": 7718.69,
+          "stats": "Body Armour grants Hits against you have 100% reduced Critical Damage Bonus",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava, 3 шагов от старта"
+        },
+        {
+          "nodeId": "6127",
+          "name": "Jade Heritage",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20998.4,
+          "y": 4249.81,
+          "stats": "Gain a stack of Jade every second Grants Skill: Encase in Jade",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Warbringer, 3 шагов от старта"
+        },
+        {
+          "nodeId": "8525",
+          "name": "Leather Bindings",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21238.3,
+          "y": 7993.38,
+          "stats": "Body Armour grants regenerate 3% of maximum Life per second",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava, 3 шагов от старта"
+        },
+        {
+          "nodeId": "9997",
+          "name": "Molten Symbol",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21079.7,
+          "y": 8080.09,
+          "stats": "Body Armour grants 25% of Physical Damage from Hits taken as Fire Damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Smith of Kitava, 3 шагов от старта"
+        },
+        {
+          "nodeId": "12000",
+          "name": "Mysterious Lineage",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -17758.3,
+          "y": 4687.11,
+          "stats": "15% more Maximum Life",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Titan, 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Warrior1": {
+          "name": "Titan",
+          "order": [
+            {
+              "nodeId": "32534",
+              "name": "Titan",
+              "distance": 0
+            },
+            {
+              "nodeId": "13715",
+              "name": "Stun Buildup",
+              "distance": 1
+            },
+            {
+              "nodeId": "35453",
+              "name": "Slam Area of Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "51690",
+              "name": "Life Regeneration",
+              "distance": 1
+            },
+            {
+              "nodeId": "19424",
+              "name": "Strength",
+              "distance": 1
+            },
+            {
+              "nodeId": "29323",
+              "name": "Armour",
+              "distance": 1
+            },
+            {
+              "nodeId": "12000",
+              "name": "Mysterious Lineage",
+              "distance": 2
+            },
+            {
+              "nodeId": "24807",
+              "name": "Stone Skin",
+              "distance": 2
+            },
+            {
+              "nodeId": "42275",
+              "name": "Earthbreaker",
+              "distance": 2
+            },
+            {
+              "nodeId": "59372",
+              "name": "Crushing Impacts",
+              "distance": 2
+            },
+            {
+              "nodeId": "60634",
+              "name": "Colossal Capacity",
+              "distance": 2
+            },
+            {
+              "nodeId": "38014",
+              "name": "Slam Area of Effect",
+              "distance": 3
+            },
+            {
+              "nodeId": "56842",
+              "name": "Stun Buildup",
+              "distance": 3
+            },
+            {
+              "nodeId": "27418",
+              "name": "Strength",
+              "distance": 3
+            },
+            {
+              "nodeId": "30115",
+              "name": "Hulking Form",
+              "distance": 4
+            },
+            {
+              "nodeId": "59540",
+              "name": "Mountain Splitter",
+              "distance": 4
+            },
+            {
+              "nodeId": "3762",
+              "name": "Ancestral Empowerment",
+              "distance": 4
+            }
+          ]
+        },
+        "Warrior2": {
+          "name": "Warbringer",
+          "order": [
+            {
+              "nodeId": "33812",
+              "name": "Brute",
+              "distance": 0
+            },
+            {
+              "nodeId": "1994",
+              "name": "Warcry Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "18585",
+              "name": "Armour",
+              "distance": 1
+            },
+            {
+              "nodeId": "25935",
+              "name": "Block Chance",
+              "distance": 1
+            },
+            {
+              "nodeId": "38769",
+              "name": "Armour Break",
+              "distance": 1
+            },
+            {
+              "nodeId": "39365",
+              "name": "Totem Life",
+              "distance": 1
+            },
+            {
+              "nodeId": "6127",
+              "name": "Jade Heritage",
+              "distance": 2
+            },
+            {
+              "nodeId": "23005",
+              "name": "Renly's Training",
+              "distance": 2
+            },
+            {
+              "nodeId": "39411",
+              "name": "Answered Call",
+              "distance": 2
+            },
+            {
+              "nodeId": "47097",
+              "name": "Warcaller's Bellow",
+              "distance": 2
+            },
+            {
+              "nodeId": "58704",
+              "name": "Anvil's Weight",
+              "distance": 2
+            },
+            {
+              "nodeId": "10072",
+              "name": "Block Chance",
+              "distance": 3
+            },
+            {
+              "nodeId": "48682",
+              "name": "Totem Life",
+              "distance": 3
+            },
+            {
+              "nodeId": "49380",
+              "name": "Armour Break",
+              "distance": 3
+            },
+            {
+              "nodeId": "36659",
+              "name": "Imploding Impacts",
+              "distance": 4
+            },
+            {
+              "nodeId": "40915",
+              "name": "Wooden Wall",
+              "distance": 4
+            },
+            {
+              "nodeId": "52068",
+              "name": "Turtle Charm",
+              "distance": 4
+            }
+          ]
+        },
+        "Warrior3": {
+          "name": "Smith of Kitava",
+          "order": [
+            {
+              "nodeId": "5852",
+              "name": "Smith of Kitava",
+              "distance": 0
+            },
+            {
+              "nodeId": "5386",
+              "name": "Fire Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "9988",
+              "name": "Smith's Masterwork",
+              "distance": 1
+            },
+            {
+              "nodeId": "14960",
+              "name": "Fire Resistance",
+              "distance": 1
+            },
+            {
+              "nodeId": "20895",
+              "name": "Strength",
+              "distance": 1
+            },
+            {
+              "nodeId": "47236",
+              "name": "Melee Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "110",
+              "name": "Internal Layer",
+              "distance": 2
+            },
+            {
+              "nodeId": "8525",
+              "name": "Leather Bindings",
+              "distance": 2
+            },
+            {
+              "nodeId": "9997",
+              "name": "Molten Symbol",
+              "distance": 2
+            },
+            {
+              "nodeId": "13772",
+              "name": "Flowing Metal",
+              "distance": 2
+            },
+            {
+              "nodeId": "16276",
+              "name": "Kitavan Imprint",
+              "distance": 2
+            },
+            {
+              "nodeId": "20195",
+              "name": "Spiked Plates",
+              "distance": 2
+            },
+            {
+              "nodeId": "22541",
+              "name": "Heat of the Forge",
+              "distance": 2
+            },
+            {
+              "nodeId": "22908",
+              "name": "Tribute to Utula",
+              "distance": 2
+            },
+            {
+              "nodeId": "25438",
+              "name": "Heatproofing",
+              "distance": 2
+            },
+            {
+              "nodeId": "47184",
+              "name": "Living Weapon",
+              "distance": 2
+            },
+            {
+              "nodeId": "49340",
+              "name": "Support Straps",
+              "distance": 2
+            },
+            {
+              "nodeId": "57959",
+              "name": "Coal Stoker",
+              "distance": 2
+            },
+            {
+              "nodeId": "60298",
+              "name": "Against the Anvil",
+              "distance": 2
+            },
+            {
+              "nodeId": "60913",
+              "name": "Kitavan Engraving",
+              "distance": 2
+            },
+            {
+              "nodeId": "61039",
+              "name": "Tantalum Alloy",
+              "distance": 2
+            },
+            {
+              "nodeId": "64962",
+              "name": "Dedication to Kitava",
+              "distance": 2
+            },
+            {
+              "nodeId": "63401",
+              "name": "Fire Resistance",
+              "distance": 3
+            },
+            {
+              "nodeId": "48537",
+              "name": "Forged in Flame",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 8,
+      "className": "Sorceress",
+      "startNodes": [
+        "54447"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "8415",
+          "name": "Sanguimancy",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2442.74,
+          "y": -18455.4,
+          "stats": "Skills gain a Base Life Cost equal to Base Mana Cost Grants Skill: Life Remnants",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Blood Mage (класс Witch), на пути к «Vitality Siphon», 2 шагов от старта"
+        },
+        {
+          "nodeId": "13289",
+          "name": "Barya of Kelari",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -1610.95,
+          "y": -14931.4,
+          "stats": "Grants Skill: Kelari, the Tainted Sands",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Disciple of Varashta, на пути к «Kelari's Deception», 2 шагов от старта"
+        },
+        {
+          "nodeId": "32705",
+          "name": "Barya of Navira",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2650.28,
+          "y": -14986.9,
+          "stats": "Grants Skill: Navira, the Last Mirage",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Disciple of Varashta, на пути к «Navira's Fracturing», 2 шагов от старта"
+        },
+        {
+          "nodeId": "34207",
+          "name": "Barya of Ruzhan",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -3689.62,
+          "y": -14931.4,
+          "stats": "Grants Skill: Ruzhan, the Blazing Sword",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Disciple of Varashta, на пути к «Ruzhan's Fury», 2 шагов от старта"
+        },
+        {
+          "nodeId": "2857",
+          "name": "Strike Twice",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -4227.59,
+          "y": -17208.1,
+          "stats": "Targets can be affected by two of your Shocks at the same time 25% less Magnitude of Shock you inflict",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Stormweaver, на пути к «Shaper of Storms», 3 шагов от старта"
+        },
+        {
+          "nodeId": "3605",
+          "name": "Unbound Encore",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5622.31,
+          "y": -14757.2,
+          "stats": "Grants Skill: Time Snap",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Chronomancer, на пути к «Ultimate Command», 3 шагов от старта"
+        },
+        {
+          "nodeId": "8867",
+          "name": "Constant Gale",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -4739.94,
+          "y": -17019.5,
+          "stats": "You have Arcane Surge",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Stormweaver, на пути к «Force of Will», 3 шагов от старта"
+        },
+        {
+          "nodeId": "12882",
+          "name": "Tempest Caller",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2876.25,
+          "y": -17019.5,
+          "stats": "Trigger Elemental Storm on Critical Hit with Spells Grants Skill: Elemental Storm",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Stormweaver, на пути к «Multiplying Squalls», 3 шагов от старта"
+        },
+        {
+          "nodeId": "17754",
+          "name": "Loyal Hellhound",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -617.166,
+          "y": -18419.8,
+          "stats": "Grants Skill: Summon Infernal Hound",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infernalist (класс Witch), на пути к «Loyal Pack», 3 шагов от старта"
+        },
+        {
+          "nodeId": "18348",
+          "name": "Altered Flesh",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -1243.25,
+          "y": -18160.1,
+          "stats": "15% of Physical Damage taken as Fire Damage 20% of Lightning Damage taken as Fire Damage 20% of Cold Damage taken as Fire Damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infernalist (класс Witch), на пути к «Beidat's Hand», 3 шагов от старта"
+        },
+        {
+          "nodeId": "23352",
+          "name": "Rupture the Soul",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 4429.43,
+          "y": -18384.9,
+          "stats": "Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Lich (класс Witch), на пути к «Incessant Cacophony», 3 шагов от старта"
+        },
+        {
+          "nodeId": "25239",
+          "name": "Demonic Possession",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -849.405,
+          "y": -18553.9,
+          "stats": "Grants Skill: Demon Form",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infernalist (класс Witch), на пути к «Mastered Darkness», 3 шагов от старта"
+        },
+        {
+          "nodeId": "26085",
+          "name": "Necromantic Conduit",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 4242.52,
+          "y": -18541.7,
+          "stats": "While you are not on Low Mana, you and Allies in your Presence have Unholy Might Lose 5% of maximum Mana per Second",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Lich (класс Witch), на пути к «Blackened Heart», 3 шагов от старта"
+        },
+        {
+          "nodeId": "28153",
+          "name": "Phased Form",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5984.28,
+          "y": -14757.2,
+          "stats": "Take 30% less Damage 4 seconds after being Damaged by an Enemy Hit, take Damage equal to 30% of that Hit's Damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Chronomancer, на пути к «Footprints in the Sand», 3 шагов от старта"
+        },
+        {
+          "nodeId": "33570",
+          "name": "Soulless Form",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 6264.87,
+          "y": -18541.7,
+          "stats": "10% of Damage taken bypasses Energy Shield No inherent Mana Regeneration Regenerate Mana equal to 6% of maximum Life per second",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Lich (класс Witch), на пути к «Eternal Life», 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Sorceress1": {
+          "name": "Stormweaver",
+          "order": [
+            {
+              "nodeId": "40721",
+              "name": "Stormweaver",
+              "distance": 0
+            },
+            {
+              "nodeId": "13673",
+              "name": "Chill Duration",
+              "distance": 1
+            },
+            {
+              "nodeId": "65413",
+              "name": "Spell Critical Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "64789",
+              "name": "Mana Regeneration",
+              "distance": 1
+            },
+            {
+              "nodeId": "49759",
+              "name": "Shock Chance",
+              "distance": 1
+            },
+            {
+              "nodeId": "12488",
+              "name": "Remnant Range",
+              "distance": 1
+            },
+            {
+              "nodeId": "44484",
+              "name": "Remnant Range",
+              "distance": 1
+            },
+            {
+              "nodeId": "61985",
+              "name": "Heavy Snows",
+              "distance": 2
+            },
+            {
+              "nodeId": "2857",
+              "name": "Strike Twice",
+              "distance": 2
+            },
+            {
+              "nodeId": "12882",
+              "name": "Tempest Caller",
+              "distance": 2
+            },
+            {
+              "nodeId": "8867",
+              "name": "Constant Gale",
+              "distance": 2
+            },
+            {
+              "nodeId": "49189",
+              "name": "Storm's Recollection",
+              "distance": 2
+            },
+            {
+              "nodeId": "42522",
+              "name": "Refracted Infusion",
+              "distance": 2
+            },
+            {
+              "nodeId": "29398",
+              "name": "Chill Duration",
+              "distance": 3
+            },
+            {
+              "nodeId": "7998",
+              "name": "Shock Chance",
+              "distance": 3
+            },
+            {
+              "nodeId": "25618",
+              "name": "Spell Critical Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "7246",
+              "name": "Mana Regeneration",
+              "distance": 3
+            },
+            {
+              "nodeId": "18849",
+              "name": "Shaper of Winter",
+              "distance": 4
+            },
+            {
+              "nodeId": "39640",
+              "name": "Shaper of Storms",
+              "distance": 4
+            },
+            {
+              "nodeId": "38578",
+              "name": "Multiplying Squalls",
+              "distance": 4
+            },
+            {
+              "nodeId": "39204",
+              "name": "Force of Will",
+              "distance": 4
+            }
+          ]
+        },
+        "Sorceress2": {
+          "name": "Chronomancer",
+          "order": [
+            {
+              "nodeId": "22147",
+              "name": "Chronomancer",
+              "distance": 0
+            },
+            {
+              "nodeId": "1579",
+              "name": "Cooldown Recovery Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "18678",
+              "name": "Buff Expiry Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "27990",
+              "name": "Slow Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "54194",
+              "name": "Cast Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "50219",
+              "name": "Area of Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "43128",
+              "name": "Skill Speed and Area of Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "3605",
+              "name": "Unbound Encore",
+              "distance": 2
+            },
+            {
+              "nodeId": "10731",
+              "name": "Quicksand Hourglass",
+              "distance": 2
+            },
+            {
+              "nodeId": "28153",
+              "name": "Phased Form",
+              "distance": 2
+            },
+            {
+              "nodeId": "49049",
+              "name": "Apex of the Moment",
+              "distance": 2
+            },
+            {
+              "nodeId": "10987",
+              "name": "Now and Again",
+              "distance": 2
+            },
+            {
+              "nodeId": "42035",
+              "name": "Inevitability",
+              "distance": 2
+            },
+            {
+              "nodeId": "32856",
+              "name": "Cooldown Recovery Rate",
+              "distance": 3
+            },
+            {
+              "nodeId": "63002",
+              "name": "Buff Expiry Rate",
+              "distance": 3
+            },
+            {
+              "nodeId": "26638",
+              "name": "Footprints in the Sand",
+              "distance": 4
+            },
+            {
+              "nodeId": "58747",
+              "name": "Ultimate Command",
+              "distance": 4
+            }
+          ]
+        },
+        "Sorceress3": {
+          "name": "Disciple of Varashta",
+          "order": [
+            {
+              "nodeId": "8305",
+              "name": "Disciple of Varashta",
+              "distance": 0
+            },
+            {
+              "nodeId": "30265",
+              "name": "Energy Shield",
+              "distance": 1
+            },
+            {
+              "nodeId": "56783",
+              "name": "Area of Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "32705",
+              "name": "Barya of Navira",
+              "distance": 1
+            },
+            {
+              "nodeId": "35880",
+              "name": "Cast Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "9843",
+              "name": "Mana",
+              "distance": 1
+            },
+            {
+              "nodeId": "13289",
+              "name": "Barya of Kelari",
+              "distance": 1
+            },
+            {
+              "nodeId": "34207",
+              "name": "Barya of Ruzhan",
+              "distance": 1
+            },
+            {
+              "nodeId": "43426",
+              "name": "Navira's Well",
+              "distance": 2
+            },
+            {
+              "nodeId": "20701",
+              "name": "Instruments of Power",
+              "distance": 2
+            },
+            {
+              "nodeId": "2810",
+              "name": "Varashta's Intuition",
+              "distance": 2
+            },
+            {
+              "nodeId": "46091",
+              "name": "The Fourth Teaching",
+              "distance": 2
+            },
+            {
+              "nodeId": "36109",
+              "name": "Kelari's Malediction",
+              "distance": 2
+            },
+            {
+              "nodeId": "36891",
+              "name": "Baryanic Leylines",
+              "distance": 2
+            },
+            {
+              "nodeId": "25683",
+              "name": "Ruzhan's Reckoning",
+              "distance": 2
+            },
+            {
+              "nodeId": "45602",
+              "name": "Navira's Oasis",
+              "distance": 2
+            },
+            {
+              "nodeId": "10561",
+              "name": "Navira's Fracturing",
+              "distance": 2
+            },
+            {
+              "nodeId": "25653",
+              "name": "Kelari's Judgement",
+              "distance": 2
+            },
+            {
+              "nodeId": "14131",
+              "name": "Ruzhan's Fury",
+              "distance": 2
+            },
+            {
+              "nodeId": "23265",
+              "name": "Kelari's Deception",
+              "distance": 2
+            },
+            {
+              "nodeId": "64591",
+              "name": "Ruzhan's Gambit",
+              "distance": 2
+            },
+            {
+              "nodeId": "64223",
+              "name": "Energy Shield",
+              "distance": 3
+            },
+            {
+              "nodeId": "56857",
+              "name": "Sacred Rituals",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 9,
+      "className": "Huntress",
+      "startNodes": [
+        "50459"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "4891",
+          "name": "Intricate Sigils",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 21267.8,
+          "y": 7257.88,
+          "stats": "+1 Charm Slot 20% more Charm Charges gained",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Ritualist, на пути к «Mind Phylacteries», 3 шагов от старта"
+        },
+        {
+          "nodeId": "7979",
+          "name": "Elemental Surge",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18536.8,
+          "y": 5093.42,
+          "stats": "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold S…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Amazon, на пути к «Surging Avatar», 3 шагов от старта"
+        },
+        {
+          "nodeId": "9294",
+          "name": "Critical Strike",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18386,
+          "y": 5659.28,
+          "stats": "Chance to Hit with Attacks can exceed 100% Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Amazon, на пути к «Penetrate», 3 шагов от старта"
+        },
+        {
+          "nodeId": "16433",
+          "name": "Path Seeker",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 16578.8,
+          "y": 6892.92,
+          "stats": "",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Pathfinder (класс Ranger), на пути к «Traveller's Wisdom», 3 шагов от старта"
+        },
+        {
+          "nodeId": "24868",
+          "name": "Relentless Pursuit",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15435.6,
+          "y": 8114.23,
+          "stats": "Your speed is unaffected by Slows",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Pathfinder (класс Ranger), на пути к «Running Assault», 3 шагов от старта"
+        },
+        {
+          "nodeId": "30233",
+          "name": "As the Whispers Demand",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 21533.2,
+          "y": 7093.73,
+          "stats": "Grants Skill: Ritual Sacrifice",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Ritualist, на пути к «Devotion to the King», 3 шагов от старта"
+        },
+        {
+          "nodeId": "34785",
+          "name": "Unfurled Finger",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 20236,
+          "y": 7966.04,
+          "stats": "+1 Ring Slot",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Ritualist, на пути к «Mystic Attunement», 3 шагов от старта"
+        },
+        {
+          "nodeId": "37336",
+          "name": "Avidity",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15478.8,
+          "y": 4710.73,
+          "stats": "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Deadeye (класс Ranger), на пути к «Thrilling Chase», 3 шагов от старта"
+        },
+        {
+          "nodeId": "41401",
+          "name": "Vivid Stampede",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18294.9,
+          "y": 7530.9,
+          "stats": "Gain a Vivid Wisp for every 10 metres you move, up to a maximum of 3 Expend all Vivid Wisps to trigger Vivid Stampede when you Attack Grant…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Spirit Walker, на пути к «The Catha's Guidance», 3 шагов от старта"
+        },
+        {
+          "nodeId": "42416",
+          "name": "Projectile Proximity Specialisation",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15039,
+          "y": 5140.94,
+          "stats": "",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Deadeye (класс Ranger), на пути к «Endless Munitions», 3 шагов от старта"
+        },
+        {
+          "nodeId": "46070",
+          "name": "Primal Bounty",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 17900.9,
+          "y": 7778.17,
+          "stats": "Gain a Primal Owl Feather every 4 seconds, up to a maximum of 3 Expend an Owl Feather when you Dodge to trigger Primal Bounty Grants Skill:…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Spirit Walker, на пути к «The Mhacha's Gift», 3 шагов от старта"
+        },
+        {
+          "nodeId": "55796",
+          "name": "Predatory Instinct",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18202.2,
+          "y": 5307,
+          "stats": "Reveal Weaknesses against Rare and Unique enemies 25% more damage against enemies with an Open Weakness",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Amazon, на пути к «In for the Kill», 3 шагов от старта"
+        },
+        {
+          "nodeId": "59913",
+          "name": "Called Shots",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 14947.1,
+          "y": 5649.31,
+          "stats": "Grants Skill: Called Shots",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Deadeye (класс Ranger), на пути к «Bullseye», 3 шагов от старта"
+        },
+        {
+          "nodeId": "62743",
+          "name": "Wild Protector",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18160.6,
+          "y": 7957.41,
+          "stats": "Grants Skill: Wild Protector",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Spirit Walker, на пути к «The Mórrigan's Balance», 3 шагов от старта"
+        },
+        {
+          "nodeId": "28254",
+          "name": "Sacred Unity",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18337.6,
+          "y": 7044.71,
+          "stats": "Bear Spirit gains Embrace of the Wild Vivid Stags leap towards enemies Central Projectile of Owl Feather-Empowered Skills leaves a trail of…",
+          "distance": 2,
+          "reason": "заметная нода, восхождение Spirit Walker, 2 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Huntress1": {
+          "name": "Amazon",
+          "order": [
+            {
+              "nodeId": "41736",
+              "name": "Amazon",
+              "distance": 0
+            },
+            {
+              "nodeId": "2702",
+              "name": "Life Leech",
+              "distance": 1
+            },
+            {
+              "nodeId": "5563",
+              "name": "Flask Recovery",
+              "distance": 1
+            },
+            {
+              "nodeId": "6109",
+              "name": "Evasion",
+              "distance": 1
+            },
+            {
+              "nodeId": "35033",
+              "name": "Skill Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "46071",
+              "name": "Accuracy",
+              "distance": 1
+            },
+            {
+              "nodeId": "60662",
+              "name": "Elemental Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "3065",
+              "name": "Mystic Harvest",
+              "distance": 2
+            },
+            {
+              "nodeId": "7979",
+              "name": "Elemental Surge",
+              "distance": 2
+            },
+            {
+              "nodeId": "9294",
+              "name": "Critical Strike",
+              "distance": 2
+            },
+            {
+              "nodeId": "47312",
+              "name": "Azmeri Brew",
+              "distance": 2
+            },
+            {
+              "nodeId": "55796",
+              "name": "Predatory Instinct",
+              "distance": 2
+            },
+            {
+              "nodeId": "63254",
+              "name": "Stalking Panther",
+              "distance": 2
+            },
+            {
+              "nodeId": "528",
+              "name": "Accuracy",
+              "distance": 3
+            },
+            {
+              "nodeId": "19233",
+              "name": "Elemental Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "43095",
+              "name": "Skill Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "35187",
+              "name": "In for the Kill",
+              "distance": 4
+            },
+            {
+              "nodeId": "41008",
+              "name": "Penetrate",
+              "distance": 4
+            },
+            {
+              "nodeId": "42441",
+              "name": "Surging Avatar",
+              "distance": 4
+            }
+          ]
+        },
+        "Huntress2": {
+          "name": "Spirit Walker",
+          "order": [
+            {
+              "nodeId": "63493",
+              "name": "Spirit Walker",
+              "distance": 0
+            },
+            {
+              "nodeId": "28254",
+              "name": "Sacred Unity",
+              "distance": 1
+            },
+            {
+              "nodeId": "26294",
+              "name": "Movement Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "62424",
+              "name": "Projectile Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "37769",
+              "name": "Shared Companion Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "45228",
+              "name": "Companion Life and Area",
+              "distance": 1
+            },
+            {
+              "nodeId": "5733",
+              "name": "Spirit",
+              "distance": 1
+            },
+            {
+              "nodeId": "41401",
+              "name": "Vivid Stampede",
+              "distance": 2
+            },
+            {
+              "nodeId": "46070",
+              "name": "Primal Bounty",
+              "distance": 2
+            },
+            {
+              "nodeId": "39887",
+              "name": "The Natural Order",
+              "distance": 2
+            },
+            {
+              "nodeId": "62743",
+              "name": "Wild Protector",
+              "distance": 2
+            },
+            {
+              "nodeId": "56489",
+              "name": "Idolatry",
+              "distance": 2
+            },
+            {
+              "nodeId": "62702",
+              "name": "Movement Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "41085",
+              "name": "Projectile Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "21519",
+              "name": "Shared Companion Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "27773",
+              "name": "The Catha's Guidance",
+              "distance": 4
+            },
+            {
+              "nodeId": "4367",
+              "name": "The Mhacha's Gift",
+              "distance": 4
+            },
+            {
+              "nodeId": "765",
+              "name": "The Mórrigan's Balance",
+              "distance": 4
+            }
+          ]
+        },
+        "Huntress3": {
+          "name": "Ritualist",
+          "order": [
+            {
+              "nodeId": "36365",
+              "name": "Ritualist",
+              "distance": 0
+            },
+            {
+              "nodeId": "11776",
+              "name": "Physical Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "17058",
+              "name": "Reduced Resistances",
+              "distance": 1
+            },
+            {
+              "nodeId": "22661",
+              "name": "Movement Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "42017",
+              "name": "Reduced Spirit",
+              "distance": 1
+            },
+            {
+              "nodeId": "58149",
+              "name": "Life Recovery Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "58574",
+              "name": "Reduced Mana",
+              "distance": 1
+            },
+            {
+              "nodeId": "60859",
+              "name": "Charm Charges",
+              "distance": 1
+            },
+            {
+              "nodeId": "4891",
+              "name": "Intricate Sigils",
+              "distance": 2
+            },
+            {
+              "nodeId": "30233",
+              "name": "As the Whispers Demand",
+              "distance": 2
+            },
+            {
+              "nodeId": "34785",
+              "name": "Unfurled Finger",
+              "distance": 2
+            },
+            {
+              "nodeId": "37046",
+              "name": "Corrupted Lifeforce",
+              "distance": 2
+            },
+            {
+              "nodeId": "62804",
+              "name": "Wildwood Persistence",
+              "distance": 2
+            },
+            {
+              "nodeId": "3223",
+              "name": "Attributes",
+              "distance": 3
+            },
+            {
+              "nodeId": "30100",
+              "name": "Movement Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "37972",
+              "name": "Charm Charges",
+              "distance": 3
+            },
+            {
+              "nodeId": "7068",
+              "name": "Mystic Attunement",
+              "distance": 4
+            },
+            {
+              "nodeId": "18280",
+              "name": "Mind Phylacteries",
+              "distance": 4
+            },
+            {
+              "nodeId": "38813",
+              "name": "Devotion to the King",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 10,
+      "className": "Mercenary",
+      "startNodes": [
+        "50986"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "635",
+          "name": "Lessons in War",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 567.815,
+          "y": 15644.8,
+          "stats": "Select a Skill learned from your time with a Warband Enables a set of passives associated with the selected Skill",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Master at Arms (класс Duelist), на пути к «Deadly Current», 3 шагов от старта"
+        },
+        {
+          "nodeId": "3704",
+          "name": "Witchbane",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -7039.8,
+          "y": 19507,
+          "stats": "Enemies have Maximum Concentration equal to 30% of their Maximum Life Break enemy Concentration on Hit equal to 100% of Damage Dealt Enemie…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Witchhunter, на пути к «No Mercy», 3 шагов от старта"
+        },
+        {
+          "nodeId": "11641",
+          "name": "Essence of Virtue",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5109.53,
+          "y": 19307.2,
+          "stats": "Grants Skill: Virtuous Barrier",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Gemling Legionnaire, на пути к «Advanced Thaumaturgy», 3 шагов от старта"
+        },
+        {
+          "nodeId": "15044",
+          "name": "A Solid Plan",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -6402.59,
+          "y": 17088.3,
+          "stats": "Persistent Buffs have 50% less Reservation",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician, на пути к «Whoever Pays Best», 3 шагов от старта"
+        },
+        {
+          "nodeId": "30726",
+          "name": "Formative Years",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 1436.44,
+          "y": 15927.2,
+          "stats": "Select a clever trick learned in your youth",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Master at Arms (класс Duelist), на пути к «Traditions of Combat», 3 шагов от старта"
+        },
+        {
+          "nodeId": "30996",
+          "name": "Gem Studded",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -3901.02,
+          "y": 19309.9,
+          "stats": "For each colour of Socketed Support Gem that is most numerous, gain: •Red: Hits against you have no Critical Damage Bonus •Blue: Skills hav…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Gemling Legionnaire, на пути к «Thaumaturgical Infusion», 3 шагов от старта"
+        },
+        {
+          "nodeId": "36189",
+          "name": "Bannerlord",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -941.095,
+          "y": 17982.9,
+          "stats": "",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Knight (класс Duelist), на пути к «Lead the Crusade», 3 шагов от старта"
+        },
+        {
+          "nodeId": "37523",
+          "name": "Cannons, Ready!",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -4963.23,
+          "y": 17400.8,
+          "stats": "+1 to maximum number of Summoned Totems Skills used by Totems have 30% more Skill Speed Totems only use Skills when you fire an Attack Proj…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician, на пути к «Strategic Embankments», 3 шагов от старта"
+        },
+        {
+          "nodeId": "38601",
+          "name": "Obsessive Rituals",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -6504.86,
+          "y": 19467.3,
+          "stats": "50% less Armour and Evasion Rating Grants Skill: Sorcery Ward",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Witchhunter, на пути к «Ceremonial Ablution», 3 шагов от старта"
+        },
+        {
+          "nodeId": "39210",
+          "name": "Honourbound",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -681.145,
+          "y": 17194.4,
+          "stats": "Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence Gain 4 Valour per 10 Glory consumed Grants Skill: Honourbo…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Knight (класс Duelist), на пути к «Oathsworn», 3 шагов от старта"
+        },
+        {
+          "nodeId": "44371",
+          "name": "Polish That Gear",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -5552.04,
+          "y": 16858.6,
+          "stats": "Gain Deflection Rating equal to 20% of Armour Gain 100% of Evasion Rating as extra Ailment Threshold",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician, на пути к «Stay Light, Use Cover», 3 шагов от старта"
+        },
+        {
+          "nodeId": "44746",
+          "name": "Suppressing Fire",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -6008.35,
+          "y": 16859.6,
+          "stats": "40% more Immobilisation buildup",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Tactician, на пути к «Right Where We Want Them», 3 шагов от старта"
+        },
+        {
+          "nodeId": "50042",
+          "name": "Manifold Master",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2381.89,
+          "y": 15524.8,
+          "stats": "Gain an additional Weapon Set Select 1 free Weapon Mastery for each Weapon Set Martial Weapons have 20% reduced Attribute Requirements 6 Pa…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Master at Arms (класс Duelist), на пути к «Weapon Mastery: Malice», 3 шагов от старта"
+        },
+        {
+          "nodeId": "53108",
+          "name": "Adaptive Capability",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -3664.91,
+          "y": 19544.8,
+          "stats": "Attribute Requirements of Gems can be satisified by your highest Attribute",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Gemling Legionnaire, на пути к «Enhanced Effectiveness», 3 шагов от старта"
+        },
+        {
+          "nodeId": "61973",
+          "name": "Pitiless Killer",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -7583.45,
+          "y": 19467.3,
+          "stats": "Culling Strike",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Witchhunter, на пути к «Judge, Jury, and Executioner», 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Mercenary1": {
+          "name": "Tactician",
+          "order": [
+            {
+              "nodeId": "36252",
+              "name": "Tactician",
+              "distance": 0
+            },
+            {
+              "nodeId": "762",
+              "name": "Minion Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "12054",
+              "name": "Totem Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "29162",
+              "name": "Spirit",
+              "distance": 1
+            },
+            {
+              "nodeId": "46522",
+              "name": "Pin Buildup",
+              "distance": 1
+            },
+            {
+              "nodeId": "54892",
+              "name": "Armour and Evasion",
+              "distance": 1
+            },
+            {
+              "nodeId": "1988",
+              "name": "Unleash Hell!",
+              "distance": 2
+            },
+            {
+              "nodeId": "15044",
+              "name": "A Solid Plan",
+              "distance": 2
+            },
+            {
+              "nodeId": "37523",
+              "name": "Cannons, Ready!",
+              "distance": 2
+            },
+            {
+              "nodeId": "44371",
+              "name": "Polish That Gear",
+              "distance": 2
+            },
+            {
+              "nodeId": "44746",
+              "name": "Suppressing Fire",
+              "distance": 2
+            },
+            {
+              "nodeId": "4245",
+              "name": "Pin Buildup",
+              "distance": 3
+            },
+            {
+              "nodeId": "24696",
+              "name": "Totem Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "30151",
+              "name": "Armour and Evasion",
+              "distance": 3
+            },
+            {
+              "nodeId": "32560",
+              "name": "Presence Area",
+              "distance": 3
+            },
+            {
+              "nodeId": "42845",
+              "name": "Banner Area",
+              "distance": 3
+            },
+            {
+              "nodeId": "4086",
+              "name": "Strategic Embankments",
+              "distance": 4
+            },
+            {
+              "nodeId": "10371",
+              "name": "Whoever Pays Best",
+              "distance": 4
+            },
+            {
+              "nodeId": "16249",
+              "name": "Watch How I Do It",
+              "distance": 4
+            },
+            {
+              "nodeId": "32637",
+              "name": "Stay Light, Use Cover",
+              "distance": 4
+            },
+            {
+              "nodeId": "54838",
+              "name": "Right Where We Want Them",
+              "distance": 4
+            }
+          ]
+        },
+        "Mercenary2": {
+          "name": "Witchhunter",
+          "order": [
+            {
+              "nodeId": "7120",
+              "name": "Witchhunter",
+              "distance": 0
+            },
+            {
+              "nodeId": "20830",
+              "name": "Area of Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "25172",
+              "name": "Cooldown Recovery Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "51737",
+              "name": "Cooldown Recovery Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "61897",
+              "name": "Armour and Evasion",
+              "distance": 1
+            },
+            {
+              "nodeId": "43131",
+              "name": "Damage vs Low Life Enemies",
+              "distance": 1
+            },
+            {
+              "nodeId": "3704",
+              "name": "Witchbane",
+              "distance": 2
+            },
+            {
+              "nodeId": "8272",
+              "name": "Weapon Master",
+              "distance": 2
+            },
+            {
+              "nodeId": "37078",
+              "name": "Zealous Inquisition",
+              "distance": 2
+            },
+            {
+              "nodeId": "38601",
+              "name": "Obsessive Rituals",
+              "distance": 2
+            },
+            {
+              "nodeId": "61973",
+              "name": "Pitiless Killer",
+              "distance": 2
+            },
+            {
+              "nodeId": "32559",
+              "name": "Cooldown Recovery Rate",
+              "distance": 3
+            },
+            {
+              "nodeId": "34501",
+              "name": "Armour and Evasion",
+              "distance": 3
+            },
+            {
+              "nodeId": "40719",
+              "name": "Damage vs Low Life Enemies",
+              "distance": 3
+            },
+            {
+              "nodeId": "6935",
+              "name": "Ceremonial Ablution",
+              "distance": 4
+            },
+            {
+              "nodeId": "17646",
+              "name": "Judge, Jury, and Executioner",
+              "distance": 4
+            },
+            {
+              "nodeId": "46535",
+              "name": "No Mercy",
+              "distance": 4
+            }
+          ]
+        },
+        "Mercenary3": {
+          "name": "Gemling Legionnaire",
+          "order": [
+            {
+              "nodeId": "55536",
+              "name": "Gambler",
+              "distance": 0
+            },
+            {
+              "nodeId": "1442",
+              "name": "Attributes",
+              "distance": 1
+            },
+            {
+              "nodeId": "3084",
+              "name": "Reduced Attribute Requirements",
+              "distance": 1
+            },
+            {
+              "nodeId": "34882",
+              "name": "Skill Gem Quality",
+              "distance": 1
+            },
+            {
+              "nodeId": "11641",
+              "name": "Essence of Virtue",
+              "distance": 2
+            },
+            {
+              "nodeId": "30996",
+              "name": "Gem Studded",
+              "distance": 2
+            },
+            {
+              "nodeId": "53108",
+              "name": "Adaptive Capability",
+              "distance": 2
+            },
+            {
+              "nodeId": "18146",
+              "name": "Reduced Attribute Requirements",
+              "distance": 3
+            },
+            {
+              "nodeId": "36822",
+              "name": "Attributes",
+              "distance": 3
+            },
+            {
+              "nodeId": "45248",
+              "name": "Skill Gem Quality",
+              "distance": 3
+            },
+            {
+              "nodeId": "53762",
+              "name": "Reduced Attribute Requirements",
+              "distance": 3
+            },
+            {
+              "nodeId": "55582",
+              "name": "Skill Gem Quality",
+              "distance": 3
+            },
+            {
+              "nodeId": "14429",
+              "name": "Advanced Thaumaturgy",
+              "distance": 4
+            },
+            {
+              "nodeId": "36728",
+              "name": "Thaumaturgical Infusion",
+              "distance": 4
+            },
+            {
+              "nodeId": "57819",
+              "name": "Integrated Efficiency",
+              "distance": 4
+            },
+            {
+              "nodeId": "58591",
+              "name": "Enhanced Effectiveness",
+              "distance": 4
+            },
+            {
+              "nodeId": "60287",
+              "name": "Implanted Gems",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 11,
+      "className": "Monk",
+      "startNodes": [
+        "44683"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "8143",
+          "name": "Lead me through Grace...",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15015.2,
+          "y": -4547.39,
+          "stats": "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour +1 to Spirit for every 20 Evasion Rating on Equipped Body Armour Cannot…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Invoker, на пути к «...and Protect me from Harm», 3 шагов от старта"
+        },
+        {
+          "nodeId": "12799",
+          "name": "Reaper's Touch",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 12930.8,
+          "y": -11261.7,
+          "stats": "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies 15% more Damage against Rare and Unique enemies",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Assassin (класс Shadow), на пути к «Soul Collector», 3 шагов от старта"
+        },
+        {
+          "nodeId": "18826",
+          "name": "Order of the Keepers",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 18308.8,
+          "y": -4140.01,
+          "stats": "Grants Skill: Keeper of the Flame",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Acolyte of Chayula, на пути к «Shared Teachings», 3 шагов от старта"
+        },
+        {
+          "nodeId": "19370",
+          "name": "Hollow Focus Technique",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15084.7,
+          "y": -6904.12,
+          "stats": "Grants Skill: Hollow Focus",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Martial Artist, на пути к «Hollow Resonance Technique», 3 шагов от старта"
+        },
+        {
+          "nodeId": "19530",
+          "name": "First Blood",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 13327.5,
+          "y": -10281.2,
+          "stats": "Grants Skill: Bloodstalker",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Assassin (класс Shadow), на пути к «Dark Fortune», 3 шагов от старта"
+        },
+        {
+          "nodeId": "23587",
+          "name": "I am the Blizzard...",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15194.1,
+          "y": -3723.24,
+          "stats": "Gain 15% of Damage as Extra Cold Damage On Freezing Enemies create Chilled Ground",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Invoker, на пути к «...and I Shall Rage», 3 шагов от старта"
+        },
+        {
+          "nodeId": "27091",
+          "name": "Stolen Sight",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 11408.4,
+          "y": -9647.18,
+          "stats": "Enemies Blinded by you have 30% reduced Critical Hit Chance You have Stolen Sight while a Blinded enemy is in your Presence",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infiltrator (класс Shadow), на пути к «Perfect Crime», 3 шагов от старта"
+        },
+        {
+          "nodeId": "34817",
+          "name": "Herald of the Dreamer",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 17540.7,
+          "y": -5885.55,
+          "stats": "Grants Skill: Herald of Chayula",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Acolyte of Chayula, на пути к «Archon of Chayula», 3 шагов от старта"
+        },
+        {
+          "nodeId": "38263",
+          "name": "Target: The Lord's Labyrinth",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 11979,
+          "y": -7380.98,
+          "stats": "You secretly entered the Lord's Labyrinth, taking its defences for your own: • Trigger Dart Traps when one of your Hazards detonate Grants …",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Infiltrator (класс Shadow), на пути к «The Grand Heist», 3 шагов от старта"
+        },
+        {
+          "nodeId": "41751",
+          "name": "Martial Adept",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15141.9,
+          "y": -6167.62,
+          "stats": "When you gain Combo, gain an additional Combo -0.2 seconds to current Energy Shield Recharge delay per Combo expended when using Skills",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Martial Artist, на пути к «Martial Master», 3 шагов от старта"
+        },
+        {
+          "nodeId": "50098",
+          "name": "Waking Dream",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 17736.3,
+          "y": -4759.24,
+          "stats": "Grants Skill: Into the Breach",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Acolyte of Chayula, на пути к «Threads of Chaos», 3 шагов от старта"
+        },
+        {
+          "nodeId": "63713",
+          "name": "Sunder my Enemies...",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 15988.4,
+          "y": -2861.74,
+          "stats": "Critical Hits ignore non-negative Enemy Monster Elemental Resistances",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Invoker, на пути к «...and Scatter Them to the Winds», 3 шагов от старта"
+        },
+        {
+          "nodeId": "48198",
+          "name": "Step Like Mist",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2381.48,
+          "y": -1222.15,
+          "stats": "4% increased Movement Speed 15% increased Mana Regeneration Rate +5 to Dexterity and Intelligence",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Monk, на пути к «Life from Death», 5 шагов от старта"
+        },
+        {
+          "nodeId": "49220",
+          "name": "Flow Like Water",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 2243.98,
+          "y": -1446.94,
+          "stats": "8% increased Skill Speed +5 to Dexterity and Intelligence",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Monk, на пути к «Crashing Wave», 5 шагов от старта"
+        },
+        {
+          "nodeId": "1053",
+          "name": "Prospero's Blade",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": 13108,
+          "y": -10772.3,
+          "stats": "Unlocks: Soul Contracts Unique Bosses drop Prospero's Coins when slain You can equip up to 2 Prospero's Coins",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Assassin (класс Shadow), 3 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Monk1": {
+          "name": "Martial Artist",
+          "order": [
+            {
+              "nodeId": "11495",
+              "name": "Martial Artist",
+              "distance": 0
+            },
+            {
+              "nodeId": "53280",
+              "name": "Attack Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "20437",
+              "name": "Attributes",
+              "distance": 1
+            },
+            {
+              "nodeId": "52295",
+              "name": "Evasion and Energy Shield",
+              "distance": 1
+            },
+            {
+              "nodeId": "34081",
+              "name": "Area of Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "36643",
+              "name": "Additional Power Charge Chance",
+              "distance": 1
+            },
+            {
+              "nodeId": "37604",
+              "name": "Immobilisation Buildup",
+              "distance": 1
+            },
+            {
+              "nodeId": "41751",
+              "name": "Martial Adept",
+              "distance": 2
+            },
+            {
+              "nodeId": "39595",
+              "name": "Way of the Stonefist",
+              "distance": 2
+            },
+            {
+              "nodeId": "19370",
+              "name": "Hollow Focus Technique",
+              "distance": 2
+            },
+            {
+              "nodeId": "39552",
+              "name": "Runic Meridians",
+              "distance": 2
+            },
+            {
+              "nodeId": "1739",
+              "name": "Hollow Form Technique",
+              "distance": 2
+            },
+            {
+              "nodeId": "51546",
+              "name": "Way of the Mountain",
+              "distance": 2
+            },
+            {
+              "nodeId": "65228",
+              "name": "Attack Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "57449",
+              "name": "Area of Effect",
+              "distance": 3
+            },
+            {
+              "nodeId": "61586",
+              "name": "Martial Master",
+              "distance": 4
+            },
+            {
+              "nodeId": "17356",
+              "name": "Hollow Resonance Technique",
+              "distance": 4
+            }
+          ]
+        },
+        "Monk2": {
+          "name": "Invoker",
+          "order": [
+            {
+              "nodeId": "9994",
+              "name": "Master of the Elements",
+              "distance": 0
+            },
+            {
+              "nodeId": "25434",
+              "name": "Chill Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "17268",
+              "name": "Shock Effect",
+              "distance": 1
+            },
+            {
+              "nodeId": "27686",
+              "name": "Energy Shield Recharge Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "13065",
+              "name": "Triggered Spell Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "23415",
+              "name": "Evasion and Energy Shield",
+              "distance": 1
+            },
+            {
+              "nodeId": "44357",
+              "name": "Critical Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "23587",
+              "name": "I am the Blizzard...",
+              "distance": 2
+            },
+            {
+              "nodeId": "7621",
+              "name": "I am the Thunder...",
+              "distance": 2
+            },
+            {
+              "nodeId": "12876",
+              "name": "Faith is a Choice",
+              "distance": 2
+            },
+            {
+              "nodeId": "63236",
+              "name": "The Soul Springs Eternal",
+              "distance": 2
+            },
+            {
+              "nodeId": "8143",
+              "name": "Lead me through Grace...",
+              "distance": 2
+            },
+            {
+              "nodeId": "63713",
+              "name": "Sunder my Enemies...",
+              "distance": 2
+            },
+            {
+              "nodeId": "29133",
+              "name": "Elemental Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "55611",
+              "name": "Elemental Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "16100",
+              "name": "Evasion",
+              "distance": 3
+            },
+            {
+              "nodeId": "57181",
+              "name": "Critical Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "64031",
+              "name": "...and I Shall Rage",
+              "distance": 4
+            },
+            {
+              "nodeId": "52448",
+              "name": "...and Scatter Them to the Winds",
+              "distance": 4
+            },
+            {
+              "nodeId": "65173",
+              "name": "...and Protect me from Harm",
+              "distance": 4
+            }
+          ]
+        },
+        "Monk3": {
+          "name": "Acolyte of Chayula",
+          "order": [
+            {
+              "nodeId": "74",
+              "name": "Acolyte of Chayula",
+              "distance": 0
+            },
+            {
+              "nodeId": "36788",
+              "name": "Leech",
+              "distance": 1
+            },
+            {
+              "nodeId": "1347",
+              "name": "Skill Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "24475",
+              "name": "Chaos Resistance",
+              "distance": 1
+            },
+            {
+              "nodeId": "25885",
+              "name": "Damage as Chaos",
+              "distance": 1
+            },
+            {
+              "nodeId": "32771",
+              "name": "Chaos Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "17923",
+              "name": "Skill Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "50098",
+              "name": "Waking Dream",
+              "distance": 2
+            },
+            {
+              "nodeId": "25781",
+              "name": "Sap of Nightmares",
+              "distance": 2
+            },
+            {
+              "nodeId": "59759",
+              "name": "Chayula's Gift",
+              "distance": 2
+            },
+            {
+              "nodeId": "31116",
+              "name": "Grasp of the Void",
+              "distance": 2
+            },
+            {
+              "nodeId": "34817",
+              "name": "Herald of the Dreamer",
+              "distance": 2
+            },
+            {
+              "nodeId": "18826",
+              "name": "Order of the Keepers",
+              "distance": 2
+            },
+            {
+              "nodeId": "11771",
+              "name": "Skill Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "47344",
+              "name": "Chaos Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "25779",
+              "name": "Skill Speed",
+              "distance": 3
+            },
+            {
+              "nodeId": "60251",
+              "name": "Chaos Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "52395",
+              "name": "Lucid Dreaming",
+              "distance": 4
+            },
+            {
+              "nodeId": "3781",
+              "name": "Threads of Chaos",
+              "distance": 4
+            },
+            {
+              "nodeId": "41076",
+              "name": "Shared Teachings",
+              "distance": 4
+            },
+            {
+              "nodeId": "34567",
+              "name": "Archon of Chayula",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "classId": 12,
+      "className": "Druid",
+      "startNodes": [
+        "61525"
+      ],
+      "recommendations": [
+        {
+          "nodeId": "5571",
+          "name": "The Unseen Path",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21908.3,
+          "y": -1798.32,
+          "stats": "Walk the Paths Not Taken",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle, на пути к «Entwined Realities», 3 шагов от старта"
+        },
+        {
+          "nodeId": "34313",
+          "name": "The Lesser Harm",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21908.3,
+          "y": -3157.38,
+          "stats": "Enemy Critical Hit Chance against you is Unlucky Damage of Enemies Hitting you is Unlucky",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle, на пути к «Forced Outcome», 3 шагов от старта"
+        },
+        {
+          "nodeId": "56933",
+          "name": "Druidic Champion",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18771.8,
+          "y": -2394.41,
+          "stats": "Every 2 Rage also grants 1% more Spell damage",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman, на пути к «Furious Wellspring», 3 шагов от старта"
+        },
+        {
+          "nodeId": "58646",
+          "name": "Reactive Growth",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18567.2,
+          "y": -2394.45,
+          "stats": "Adapt to the highest Elemental Damage Type of each Hit you take 10% less Elemental Damage taken 10% less Damage taken of each Elemental Dam…",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman, на пути к «Avatar of Evolution», 3 шагов от старта"
+        },
+        {
+          "nodeId": "62523",
+          "name": "Turning of the Seasons",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18297,
+          "y": -2394.44,
+          "stats": "Gain 10% of Damage as Extra Damage of a random Element Enemies in your Presence have Exposure",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman, на пути к «Bringer of the Apocalypse», 3 шагов от старта"
+        },
+        {
+          "nodeId": "6898",
+          "name": "Relentless Vindicator",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2774.38,
+          "y": -1070.72,
+          "stats": "15% increased Stun Threshold if you've been Stunned Recently 10% increased Damage +5 to Strength and Intelligence",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Druid, на пути к «Resilient Soul», 5 шагов от старта"
+        },
+        {
+          "nodeId": "28950",
+          "name": "Devoted Protector",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -2308.21,
+          "y": -1862.64,
+          "stats": "15% increased Armour +15% of Armour also applies to Elemental Damage 10% faster start of Energy Shield Recharge +5 to Strength and Intellig…",
+          "distance": 5,
+          "reason": "заметная нода, зона класса Druid, на пути к «Radial Force», 5 шагов от старта"
+        },
+        {
+          "nodeId": "4197",
+          "name": "Converging Paths",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20970.1,
+          "y": -2587.38,
+          "stats": "Grants Skill: Moment of Vulnerability",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle, 3 шагов от старта"
+        },
+        {
+          "nodeId": "16204",
+          "name": "Sacred Flow",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20048.9,
+          "y": -3366.88,
+          "stats": "+40 to Spirit for each of your empty Charm slots",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman, 3 шагов от старта"
+        },
+        {
+          "nodeId": "30904",
+          "name": "Harmony Within",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21437.2,
+          "y": -2474.27,
+          "stats": "Hit damage is taken from Mana before Life if your current Mana is higher than your current Life 15% less maximum Life 15% less maximum Mana",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle, 3 шагов от старта"
+        },
+        {
+          "nodeId": "37782",
+          "name": "Fateful Vision",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -20970.1,
+          "y": -2359.33,
+          "stats": "Grants Skill: Align Fate",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle, 3 шагов от старта"
+        },
+        {
+          "nodeId": "42253",
+          "name": "Wisdom of the Maji",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -19751.6,
+          "y": -2934.42,
+          "stats": "Gain the benefits of Bonded modifiers on Runes and Idols",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Shaman, 3 шагов от старта"
+        },
+        {
+          "nodeId": "52374",
+          "name": "Unnamed Heartwood",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -21437.2,
+          "y": -2913.72,
+          "stats": "+1 to maximum number of Summoned Totems Totems die 6 seconds after their Life is reduced to 0 50% increased Cost Efficiency of Skills used …",
+          "distance": 3,
+          "reason": "заметная нода, восхождение Oracle, 3 шагов от старта"
+        },
+        {
+          "nodeId": "49547",
+          "name": "Scarred Faith",
+          "isNotable": false,
+          "isKeystone": true,
+          "x": -4997.46,
+          "y": -3305.76,
+          "stats": "5% of Physical Damage prevented Recouped as Energy Shield per monster Power Energy Shield does not Recharge You cannot Recover Energy Shiel…",
+          "distance": 9,
+          "reason": "кейстоун, зона класса Druid, 9 шагов от старта"
+        },
+        {
+          "nodeId": "28745",
+          "name": "Bringer of the Apocalypse",
+          "isNotable": true,
+          "isKeystone": false,
+          "x": -18302.1,
+          "y": -3694.04,
+          "stats": "Grants Skill: Apocalypse",
+          "distance": 5,
+          "reason": "заметная нода, восхождение Shaman, 5 шагов от старта"
+        }
+      ],
+      "ascendancy": {
+        "Druid1": {
+          "name": "Oracle",
+          "order": [
+            {
+              "nodeId": "42761",
+              "name": "Oracle",
+              "distance": 0
+            },
+            {
+              "nodeId": "11335",
+              "name": "Passive Point",
+              "distance": 1
+            },
+            {
+              "nodeId": "15275",
+              "name": "Totem Cast and Attack Speed",
+              "distance": 1
+            },
+            {
+              "nodeId": "21284",
+              "name": "Life and Mana Regeneration Rate",
+              "distance": 1
+            },
+            {
+              "nodeId": "25092",
+              "name": "Critical Damage Bonus on You",
+              "distance": 1
+            },
+            {
+              "nodeId": "39659",
+              "name": "Spell Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "56505",
+              "name": "Immobilisation Buildup",
+              "distance": 1
+            },
+            {
+              "nodeId": "4197",
+              "name": "Converging Paths",
+              "distance": 2
+            },
+            {
+              "nodeId": "5571",
+              "name": "The Unseen Path",
+              "distance": 2
+            },
+            {
+              "nodeId": "30904",
+              "name": "Harmony Within",
+              "distance": 2
+            },
+            {
+              "nodeId": "34313",
+              "name": "The Lesser Harm",
+              "distance": 2
+            },
+            {
+              "nodeId": "37782",
+              "name": "Fateful Vision",
+              "distance": 2
+            },
+            {
+              "nodeId": "52374",
+              "name": "Unnamed Heartwood",
+              "distance": 2
+            },
+            {
+              "nodeId": "378",
+              "name": "Critical Hit Chance",
+              "distance": 3
+            },
+            {
+              "nodeId": "47190",
+              "name": "Passive Point",
+              "distance": 3
+            },
+            {
+              "nodeId": "55135",
+              "name": "Forced Outcome",
+              "distance": 4
+            },
+            {
+              "nodeId": "32905",
+              "name": "Entwined Realities",
+              "distance": 4
+            }
+          ]
+        },
+        "Druid2": {
+          "name": "Shaman",
+          "order": [
+            {
+              "nodeId": "35535",
+              "name": "Shaman",
+              "distance": 0
+            },
+            {
+              "nodeId": "33824",
+              "name": "Defences",
+              "distance": 1
+            },
+            {
+              "nodeId": "54512",
+              "name": "Maximum Rage",
+              "distance": 1
+            },
+            {
+              "nodeId": "61722",
+              "name": "Elemental Resistances",
+              "distance": 1
+            },
+            {
+              "nodeId": "1855",
+              "name": "Flask Recovery",
+              "distance": 1
+            },
+            {
+              "nodeId": "28022",
+              "name": "Elemental Damage",
+              "distance": 1
+            },
+            {
+              "nodeId": "16204",
+              "name": "Sacred Flow",
+              "distance": 2
+            },
+            {
+              "nodeId": "42253",
+              "name": "Wisdom of the Maji",
+              "distance": 2
+            },
+            {
+              "nodeId": "56933",
+              "name": "Druidic Champion",
+              "distance": 2
+            },
+            {
+              "nodeId": "62523",
+              "name": "Turning of the Seasons",
+              "distance": 2
+            },
+            {
+              "nodeId": "58646",
+              "name": "Reactive Growth",
+              "distance": 2
+            },
+            {
+              "nodeId": "26063",
+              "name": "Elemental Damage",
+              "distance": 3
+            },
+            {
+              "nodeId": "35920",
+              "name": "Maximum Rage",
+              "distance": 3
+            },
+            {
+              "nodeId": "46654",
+              "name": "Elemental Resistances",
+              "distance": 3
+            },
+            {
+              "nodeId": "28745",
+              "name": "Bringer of the Apocalypse",
+              "distance": 4
+            },
+            {
+              "nodeId": "35762",
+              "name": "Furious Wellspring",
+              "distance": 4
+            },
+            {
+              "nodeId": "61983",
+              "name": "Avatar of Evolution",
+              "distance": 4
+            }
+          ]
+        },
+        "Druid3": {
+          "name": null,
+          "order": [
+            {
+              "nodeId": "28429",
+              "name": "Druid3 (orbit 6, index 60)",
+              "distance": 0
+            },
+            {
+              "nodeId": "44207",
+              "name": "Druid3 (orbit 4, index 55)",
+              "distance": 1
+            },
+            {
+              "nodeId": "39614",
+              "name": "Druid3 (orbit 4, index 60)",
+              "distance": 1
+            },
+            {
+              "nodeId": "6830",
+              "name": "Druid3 (orbit 4, index 66)",
+              "distance": 1
+            },
+            {
+              "nodeId": "55382",
+              "name": "Druid3 (orbit 6, index 54)",
+              "distance": 1
+            },
+            {
+              "nodeId": "35311",
+              "name": "Druid3 (orbit 6, index 66)",
+              "distance": 1
+            },
+            {
+              "nodeId": "60599",
+              "name": "Druid3 (orbit 4, index 2)",
+              "distance": 2
+            },
+            {
+              "nodeId": "33582",
+              "name": "Druid3 (orbit 4, index 44)",
+              "distance": 2
+            },
+            {
+              "nodeId": "39772",
+              "name": "Druid3 (orbit 6, index 0)",
+              "distance": 2
+            },
+            {
+              "nodeId": "20041",
+              "name": "Druid3 (orbit 6, index 48)",
+              "distance": 2
+            },
+            {
+              "nodeId": "31579",
+              "name": "Druid3 (orbit 7, index 20)",
+              "distance": 2
+            },
+            {
+              "nodeId": "12816",
+              "name": "Druid3 (orbit 0, index 0)",
+              "distance": 3
+            },
+            {
+              "nodeId": "2573",
+              "name": "Druid3 (orbit 4, index 10)",
+              "distance": 3
+            },
+            {
+              "nodeId": "59091",
+              "name": "Druid3 (orbit 4, index 35)",
+              "distance": 3
+            },
+            {
+              "nodeId": "35388",
+              "name": "Druid3 (orbit 4, index 18)",
+              "distance": 4
+            },
+            {
+              "nodeId": "13752",
+              "name": "Druid3 (orbit 4, index 28)",
+              "distance": 4
+            },
+            {
+              "nodeId": "19259",
+              "name": "Druid3 (orbit 7, index 8)",
+              "distance": 4
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

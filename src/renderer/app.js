@@ -14,7 +14,11 @@ const codeInput = document.getElementById('build-code');
 const applyBtn = document.getElementById('apply-build');
 const clearBtn = document.getElementById('clear-build');
 const closeBtn = document.getElementById('close-panel');
+const resetPlanBtn = document.getElementById('reset-plan');
 const importStatusEl = document.getElementById('import-status');
+
+// Последний успешно применённый код билда — применяется автоматически при старте оверлея.
+const LAST_BUILD_KEY = 'poe2-overlay:lastBuildCode';
 
 let tree = null;
 let render = null;
@@ -59,15 +63,9 @@ function onPanelKeydown(e) {
   if (e.key === 'Escape') closeImport();
 }
 
-function applyBuild() {
-  if (!tree || !render) return;
-  let parsed;
-  try {
-    parsed = parseTreeCode(codeInput.value, tree);
-  } catch (err) {
-    setImportStatus(`Ошибка: ${err.message}`, true);
-    return;
-  }
+// Разбор кода + вычисление ключей подсветки и предупреждений. Бросает ошибку при некорректном коде.
+function computeBuild(code) {
+  const parsed = parseTreeCode(code, tree);
 
   const cls = tree.classes[parsed.classId - 1];
   const warnings = [];
@@ -97,20 +95,65 @@ function applyBuild() {
     }
   }
 
-  render.setHighlighted(keys);
-  badgeBuildEl.textContent = `Билд: ${keys.size} нодов${cls ? ` (${cls.name})` : ''}`;
-  badgeBuildEl.hidden = false;
-
   if (parsed.unknownCount > 0) {
     warnings.push(
       `${parsed.unknownCount} нодов не найдено — проверьте версию дерева (ожидаем ${parsed.treeVersion}, поддерживается 1_0)`,
     );
   }
-  if (warnings.length) {
-    setImportStatus(`Применено: ${keys.size} нодов; ${warnings.join('; ')}`, true);
-  } else {
-    setImportStatus(`Применено: ${keys.size} нодов${cls ? `, класс ${cls.name}` : ''}`);
+
+  return { keys, cls, warnings };
+}
+
+function showBuildBadge({ keys, cls }) {
+  render.setHighlighted(keys);
+  badgeBuildEl.textContent = `Билд: ${keys.size} нодов${cls ? ` (${cls.name})` : ''}`;
+  badgeBuildEl.hidden = false;
+}
+
+// Кнопка «Применить» в панели импорта: применяет, показывает статус и запоминает код.
+function applyBuild() {
+  if (!tree || !render) return;
+  const code = codeInput.value;
+  let computed;
+  try {
+    computed = computeBuild(code);
+  } catch (err) {
+    setImportStatus(`Ошибка: ${err.message}`, true);
+    return;
   }
+
+  showBuildBadge(computed);
+  try {
+    localStorage.setItem(LAST_BUILD_KEY, code.trim());
+  } catch {
+    // localStorage недоступен — автоприменение просто не сработает, не критично
+  }
+
+  if (computed.warnings.length) {
+    setImportStatus(`Применено: ${computed.keys.size} нодов; ${computed.warnings.join('; ')}`, true);
+  } else {
+    setImportStatus(`Применено: ${computed.keys.size} нодов${computed.cls ? `, класс ${computed.cls.name}` : ''}`);
+  }
+}
+
+// Автоприменение сохранённого кода при старте оверлея (без открытия панели).
+// Битый или отсутствующий код молча игнорируется.
+function applySavedBuild() {
+  if (!tree || !render) return;
+  let code;
+  try {
+    code = localStorage.getItem(LAST_BUILD_KEY);
+  } catch {
+    return;
+  }
+  if (!code || !code.trim()) return;
+  let computed;
+  try {
+    computed = computeBuild(code);
+  } catch {
+    return;
+  }
+  showBuildBadge(computed);
 }
 
 function clearBuild() {
@@ -119,10 +162,23 @@ function clearBuild() {
   setImportStatus('Подсветка очищена');
 }
 
+// «Сбросить план» — убирает и подсветку, и сохранение (при следующем запуске план не применится).
+function resetPlan() {
+  try {
+    localStorage.removeItem(LAST_BUILD_KEY);
+  } catch {
+    // localStorage недоступен — чистим только подсветку
+  }
+  if (render) render.setHighlighted(new Set());
+  badgeBuildEl.hidden = true;
+  setImportStatus('План сброшен — при следующем запуске подсветка не применится');
+}
+
 importBtn.addEventListener('click', openImport);
 closeBtn.addEventListener('click', closeImport);
 applyBtn.addEventListener('click', applyBuild);
 clearBtn.addEventListener('click', clearBuild);
+resetPlanBtn.addEventListener('click', resetPlan);
 
 async function main() {
   const [loadedTree, loadedGlossary] = await Promise.all([
@@ -142,6 +198,7 @@ async function main() {
   render = renderTree(svg, model, tooltip, glossary);
   showStatus(`Нодов: ${model.nodes.length}, связей: ${model.edges.length}`);
   setTimeout(() => { statusEl.hidden = true; }, 5000);
+  applySavedBuild(); // план прошлого запуска — сразу при старте оверлея
 }
 
 // Индикатор режима click-through (управляется хоткеем в main-процессе).
