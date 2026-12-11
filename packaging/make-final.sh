@@ -22,7 +22,7 @@ git -C "$WT" log --oneline -1
 echo "== 2. Verified runtime (DLL-набор + атласы) из pob2-ru/runtime"
 cp -a "$FORK"/runtime/*.dll "$WT/runtime/"
 for fam in "Liberation Sans" "Liberation Sans Bold" "Bitstream Vera Sans Mono"; do
-    cp -a "$FORK/runtime/SimpleGraphic/Fonts/$fam"/*.tgf "$FORK/runtime/SimpleGraphic/Fonts/$fam"/*.tga "$WT/runtime/SimpleGraphic/Fonts/"
+    cp -a "$FORK/runtime/SimpleGraphic/Fonts/$fam".* "$WT/runtime/SimpleGraphic/Fonts/"
 done
 
 echo "== 3. Portable"
