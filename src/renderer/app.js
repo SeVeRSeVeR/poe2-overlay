@@ -16,6 +16,13 @@ const clearBtn = document.getElementById('clear-build');
 const closeBtn = document.getElementById('close-panel');
 const resetPlanBtn = document.getElementById('reset-plan');
 const importStatusEl = document.getElementById('import-status');
+const hintsOpenBtn = document.getElementById('open-hints');
+const hintsPanel = document.getElementById('hints-panel');
+const hintsSelect = document.getElementById('hints-class');
+const recsListEl = document.getElementById('hints-recs');
+const ascListEl = document.getElementById('hints-asc');
+const resetHintsBtn = document.getElementById('reset-hints');
+const closeHintsBtn = document.getElementById('close-hints');
 
 // Последний успешно применённый код билда — применяется автоматически при старте оверлея.
 const LAST_BUILD_KEY = 'poe2-overlay:lastBuildCode';
@@ -41,12 +48,17 @@ function setImportStatus(text, isError = false) {
 }
 
 // --- Панель импорта кода билда ---
-// Окно focusable:false, поэтому на время открытия панели включаем фокус (IPC в main).
+// Окно focusable:false, поэтому на время открытия любой панели включаем фокус (IPC в main).
+function syncPanelFocus() {
+  const anyOpen = !importPanel.hidden || !hintsPanel.hidden;
+  return window.api.setFocusable(anyOpen);
+}
+
 function openImport() {
   importPanel.hidden = false;
   document.addEventListener('keydown', onPanelKeydown);
   // Включение фокуса окна — асинхронный IPC; каретку в поле ставим после его завершения.
-  window.api.setFocusable(true).then(() => {
+  syncPanelFocus().then(() => {
     requestAnimationFrame(() => codeInput.focus());
   });
 }
@@ -54,8 +66,8 @@ function openImport() {
 function closeImport() {
   importPanel.hidden = true;
   document.removeEventListener('keydown', onPanelKeydown);
-  window.api.setFocusable(false);
   codeInput.blur();
+  syncPanelFocus();
 }
 
 // Escape закрывает панель при фокусе на любой её части (слушатель на document).
@@ -101,7 +113,7 @@ function computeBuild(code) {
     );
   }
 
-  return { keys, cls, warnings };
+  return { keys, cls, warnings, classId: parsed.classId };
 }
 
 function showBuildBadge({ keys, cls }) {
@@ -123,6 +135,7 @@ function applyBuild() {
   }
 
   showBuildBadge(computed);
+  autoSelectHintsClass(computed.classId);
   try {
     localStorage.setItem(LAST_BUILD_KEY, code.trim());
   } catch {
@@ -154,6 +167,7 @@ function applySavedBuild() {
     return;
   }
   showBuildBadge(computed);
+  autoSelectHintsClass(computed.classId);
 }
 
 function clearBuild() {
@@ -174,16 +188,246 @@ function resetPlan() {
   setImportStatus('План сброшен — при следующем запуске подсветка не применится');
 }
 
+// --- Блок «Подсказки» ---
+// Данные из data/node-hints.json (IPC hints:load в main-процессе).
+// Нет данных или они битые — блок молча скрыт (hintsData === null), оверлей работает как раньше.
+let hintsData = null;
+// Состояние подсказок — независимый слой от плана билда:
+// активная рекомендация и активное восхождение подсвечиваются отдельно от setHighlighted.
+const hintsState = { selectedClassId: null, activeRecId: null, activeAscId: null };
+const ASC_COLOR_COUNT = 3; // цветов восхождения: CSS-классы asc-0..asc-2
+
+// Русская плюрализация для дистанции: 1 шаг, 2 шага, 5 шагов.
+function stepsPlural(n) {
+  const num = Number(n) || 0;
+  const mod10 = num % 10;
+  const mod100 = num % 100;
+  let form;
+  if (mod10 === 1 && mod100 !== 11) form = 'шаг';
+  else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) form = 'шага';
+  else form = 'шагов';
+  return `${num} ${form}`;
+}
+
+function validateHints(data) {
+  if (!data || !Array.isArray(data.classes) || data.classes.length === 0) return false;
+  return data.classes.every(
+    (c) => c && Number.isInteger(c.classId) && typeof c.className === 'string' && Array.isArray(c.recommendations),
+  );
+}
+
+function currentHintsClass() {
+  if (!hintsData) return null;
+  return hintsData.classes.find((c) => c.classId === hintsState.selectedClassId) || null;
+}
+
+function makeHintBadge(text, cls) {
+  const el = document.createElement('span');
+  el.className = `hint-badge ${cls}`;
+  el.textContent = text;
+  return el;
+}
+
+function renderRecommendations(cls) {
+  recsListEl.textContent = '';
+  if (!cls) return;
+  for (const rec of cls.recommendations || []) {
+    if (!rec || rec.nodeId == null || rec.nodeId === '') continue;
+    const li = document.createElement('li');
+    li.className = 'hint-rec';
+    li.dataset.node = String(rec.nodeId);
+
+    const top = document.createElement('div');
+    top.className = 'hint-rec-top';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'hint-rec-name';
+    nameEl.textContent = rec.name || `нода ${rec.nodeId}`;
+    top.appendChild(nameEl);
+    if (rec.isNotable) top.appendChild(makeHintBadge('Notable', 'badge-notable'));
+    if (rec.isKeystone) top.appendChild(makeHintBadge('Keystone', 'badge-keystone'));
+    const distEl = document.createElement('span');
+    distEl.className = 'hint-dist';
+    distEl.textContent = stepsPlural(rec.distance);
+    top.appendChild(distEl);
+    li.appendChild(top);
+
+    if (rec.reason) {
+      const reasonEl = document.createElement('div');
+      reasonEl.className = 'hint-reason';
+      reasonEl.textContent = rec.reason;
+      li.appendChild(reasonEl);
+    }
+    recsListEl.appendChild(li);
+  }
+}
+
+function renderAscendancies(cls) {
+  ascListEl.textContent = '';
+  const entries = Object.entries(cls?.ascendancy || {});
+  if (!entries.length) {
+    const empty = document.createElement('div');
+    empty.className = 'hints-empty';
+    empty.textContent = 'У этого класса нет восхождений';
+    ascListEl.appendChild(empty);
+    return;
+  }
+  entries.forEach(([ascId, asc], idx) => {
+    const row = document.createElement('div');
+    row.className = 'hint-asc-row';
+    const dot = document.createElement('span');
+    dot.className = `hint-asc-dot asc-dot-${idx % ASC_COLOR_COUNT}`;
+    const nameEl = document.createElement('span');
+    nameEl.className = 'hint-asc-name';
+    nameEl.textContent = asc?.name || ascId;
+    const btn = document.createElement('button');
+    btn.className = 'hint-asc-btn';
+    btn.dataset.asc = ascId;
+    btn.textContent = 'порядок нод';
+    row.append(dot, nameEl, btn);
+    ascListEl.appendChild(row);
+  });
+}
+
+function updateRecActiveUI() {
+  for (const li of recsListEl.querySelectorAll('.hint-rec')) {
+    li.classList.toggle('active', li.dataset.node === hintsState.activeRecId);
+  }
+}
+
+function updateAscActiveUI(ascId) {
+  for (const btn of ascListEl.querySelectorAll('.hint-asc-btn')) {
+    const active = btn.dataset.asc === ascId;
+    btn.classList.toggle('active', active);
+    btn.textContent = active ? 'скрыть порядок' : 'порядок нод';
+  }
+}
+
+// Выбор класса: подсказки предыдущего класса сбрасываются (подсветка обоих слоёв чистится).
+function selectClass(classId) {
+  hintsState.selectedClassId = classId;
+  hintsState.activeRecId = null;
+  hintsState.activeAscId = null;
+  if (render) {
+    render.setHinted(new Set());
+    render.setAscendancy(new Set(), -1);
+  }
+  const cls = currentHintsClass();
+  renderRecommendations(cls);
+  renderAscendancies(cls);
+}
+
+// Автовыбор класса в подсказках при применении кода билда (classId совпадает с tree.json).
+function autoSelectHintsClass(classId) {
+  if (!hintsData) return;
+  const cls = hintsData.classes.find((c) => c.classId === classId);
+  if (!cls) return;
+  hintsSelect.value = String(classId);
+  selectClass(classId);
+}
+
+function onRecClick(e) {
+  const li = e.target.closest('.hint-rec');
+  if (!li || !render) return;
+  const nodeId = li.dataset.node;
+  if (!nodeId) return;
+  if (hintsState.activeRecId === nodeId) {
+    // Повторный клик по активной рекомендации — снимаем подсветку.
+    hintsState.activeRecId = null;
+    render.setHinted(new Set());
+  } else {
+    hintsState.activeRecId = nodeId;
+    render.setHinted(new Set([nodeId]));
+    render.focusOn(nodeId);
+  }
+  updateRecActiveUI();
+}
+
+function onAscClick(e) {
+  const btn = e.target.closest('.hint-asc-btn');
+  if (!btn || !render) return;
+  const ascId = btn.dataset.asc;
+  if (hintsState.activeAscId === ascId) {
+    hintsState.activeAscId = null;
+    render.setAscendancy(new Set(), -1);
+    updateAscActiveUI(null);
+    return;
+  }
+  const cls = currentHintsClass();
+  const ascIds = Object.keys(cls?.ascendancy || {});
+  const colorIndex = Math.max(0, ascIds.indexOf(ascId));
+  const order = cls?.ascendancy?.[ascId]?.order || [];
+  hintsState.activeAscId = ascId;
+  render.setAscendancy(
+    new Set(order.map((o) => String(o?.nodeId)).filter((id) => id && id !== 'undefined')),
+    colorIndex,
+  );
+  updateAscActiveUI(ascId);
+}
+
+// «Сбросить подсказки» — чистит оба слоя подсказок; план билда не трогает.
+function resetHints() {
+  hintsState.activeRecId = null;
+  hintsState.activeAscId = null;
+  if (render) {
+    render.setHinted(new Set());
+    render.setAscendancy(new Set(), -1);
+  }
+  updateRecActiveUI();
+  updateAscActiveUI(null);
+}
+
+function openHints() {
+  hintsPanel.hidden = false;
+  document.addEventListener('keydown', onHintsKeydown);
+  syncPanelFocus().then(() => {
+    requestAnimationFrame(() => hintsSelect.focus());
+  });
+}
+
+function closeHints() {
+  hintsPanel.hidden = true;
+  document.removeEventListener('keydown', onHintsKeydown);
+  hintsSelect.blur();
+  syncPanelFocus();
+}
+
+function onHintsKeydown(e) {
+  if (e.key === 'Escape') closeHints();
+}
+
+function initHints() {
+  if (!hintsData) {
+    hintsOpenBtn.hidden = true; // данные отсутствуют/битые — блок молча скрыт
+    return;
+  }
+  for (const c of hintsData.classes) {
+    const opt = document.createElement('option');
+    opt.value = String(c.classId);
+    opt.textContent = c.className;
+    hintsSelect.appendChild(opt);
+  }
+  hintsSelect.value = String(hintsData.classes[0].classId);
+  selectClass(hintsData.classes[0].classId);
+  hintsOpenBtn.hidden = false;
+}
+
 importBtn.addEventListener('click', openImport);
 closeBtn.addEventListener('click', closeImport);
 applyBtn.addEventListener('click', applyBuild);
 clearBtn.addEventListener('click', clearBuild);
 resetPlanBtn.addEventListener('click', resetPlan);
+hintsOpenBtn.addEventListener('click', openHints);
+closeHintsBtn.addEventListener('click', closeHints);
+resetHintsBtn.addEventListener('click', resetHints);
+hintsSelect.addEventListener('change', () => selectClass(Number(hintsSelect.value)));
+recsListEl.addEventListener('click', onRecClick);
+ascListEl.addEventListener('click', onAscClick);
 
 async function main() {
-  const [loadedTree, loadedGlossary] = await Promise.all([
+  const [loadedTree, loadedGlossary, loadedHints] = await Promise.all([
     window.api.loadTree(),
     window.api.loadGlossary(),
+    window.api.loadHints(),
   ]);
   if (!loadedTree || loadedTree.error) {
     showStatus(loadedTree?.error || 'Не удалось загрузить data/tree.json');
@@ -194,10 +438,15 @@ async function main() {
   if (!loadedGlossary || loadedGlossary.error) {
     console.warn('Глоссарий не загружен (переводы будут отключены):', loadedGlossary?.error);
   }
+  hintsData = validateHints(loadedHints) ? loadedHints : null;
+  if (!hintsData) {
+    console.warn('Подсказки отключены (блок скрыт):', loadedHints?.error || 'некорректные данные node-hints.json');
+  }
   const model = buildRenderModel(tree);
   render = renderTree(svg, model, tooltip, glossary);
   showStatus(`Нодов: ${model.nodes.length}, связей: ${model.edges.length}`);
   setTimeout(() => { statusEl.hidden = true; }, 5000);
+  initHints(); // до applySavedBuild: сохранённый код билда сразу выберет свой класс в подсказках
   applySavedBuild(); // план прошлого запуска — сразу при старте оверлея
 }
 

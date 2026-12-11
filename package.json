@@ -29,6 +29,7 @@
     "files": [
       "src/**/*",
       "data/tree.json",
+    "data/node-hints.json",
       "data/glossary.json",
       "package.json"
     ],

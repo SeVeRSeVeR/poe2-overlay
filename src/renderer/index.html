@@ -16,6 +16,29 @@
     <span id="mode-indicator" class="mode-indicator mode-interactive">INTERACTIVE</span>
   </div>
   <button id="open-import" class="import-open">Импорт билда</button>
+  <button id="open-hints" class="hints-open" hidden>Подсказки</button>
+  <div id="hints-panel" class="hints-panel" hidden>
+    <div class="hints-title">Подсказки нод</div>
+    <label class="hints-label" for="hints-class">Класс</label>
+    <select id="hints-class" class="hints-select"></select>
+    <div class="hints-section">Топ-рекомендации</div>
+    <ul id="hints-recs" class="hints-recs"></ul>
+    <div class="hints-section">Восхождения</div>
+    <div id="hints-asc" class="hints-asc"></div>
+    <div class="hints-actions">
+      <button id="reset-hints" class="btn-danger">Сбросить подсказки</button>
+      <button id="close-hints">Закрыть</button>
+    </div>
+    <div class="hints-legend">
+      <span class="legend-item"><span class="legend-swatch legend-build"></span>План билда</span>
+      <span class="legend-item"><span class="legend-swatch legend-hint"></span>Рекомендация</span>
+      <span class="legend-item">Восхождения:
+        <span class="legend-swatch legend-asc-0"></span>
+        <span class="legend-swatch legend-asc-1"></span>
+        <span class="legend-swatch legend-asc-2"></span>
+      </span>
+    </div>
+  </div>
   <div id="import-panel" class="import-panel" hidden>
     <div class="import-title">Импорт кода билда PoB2</div>
     <textarea id="build-code" rows="6" spellcheck="false"

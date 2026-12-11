@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TREE_JSON = path.join(__dirname, '..', '..', 'data', 'tree.json');
 const GLOSSARY_JSON = path.join(__dirname, '..', '..', 'data', 'glossary.json');
+const HINTS_JSON = path.join(__dirname, '..', '..', 'data', 'node-hints.json');
 // Основной хоткей — Ctrl+Shift+O; если он занят другим приложением (register вернул false),
 // регистрируется запасной. Активный хоткей сообщается renderer-у для бейджа.
 const HOTKEY_CANDIDATES = ['CommandOrControl+Shift+O', 'CommandOrControl+Alt+O'];
@@ -63,6 +64,15 @@ app.whenReady().then(() => {
       return JSON.parse(readFileSync(GLOSSARY_JSON, 'utf8'));
     } catch (err) {
       return { error: `Не удалось прочитать data/glossary.json: ${err.message}. Запусти: npm run glossary` };
+    }
+  });
+
+  // Подсказки нод — необязательные данные: при ошибке renderer молча скрывает блок подсказок.
+  ipcMain.handle('hints:load', async () => {
+    try {
+      return JSON.parse(readFileSync(HINTS_JSON, 'utf8'));
+    } catch (err) {
+      return { error: `Не удалось прочитать data/node-hints.json: ${err.message}` };
     }
   });
 

@@ -39,13 +39,46 @@ export function renderTree(svg, model, tooltip, glossary = {}) {
   }
   viewport.appendChild(nodesGroup);
 
-  // Подсветка нодов билда: зелёная обводка + чуть больше радиус.
-  function setHighlighted(keys) {
+  // Слои подсветки: план билда (зелёный), рекомендованная нода (янтарный),
+  // ноды восхождения (цвет по индексу, CSS-классы asc-0..asc-2).
+  // Нод одновременно относится максимум к одному слою: приоритет план > рекомендация > восхождение.
+  let buildKeys = new Set();
+  let hintKeys = new Set();
+  let ascKeys = new Set();
+  let ascColorIndex = -1;
+
+  function refreshCircles() {
     for (const c of circles) {
-      const on = keys.has(c.id);
-      c.el.classList.toggle('highlight', on);
-      c.el.setAttribute('r', on ? c.baseR * 1.35 : c.baseR);
+      const inBuild = buildKeys.has(c.id);
+      const inHint = !inBuild && hintKeys.has(c.id);
+      const inAsc = !inBuild && !inHint && ascKeys.has(c.id);
+      c.el.classList.toggle('highlight', inBuild);
+      c.el.classList.toggle('hinted', inHint);
+      c.el.classList.toggle('asc-hl', inAsc);
+      for (let i = 0; i < 3; i++) {
+        c.el.classList.toggle(`asc-${i}`, inAsc && ascColorIndex === i);
+      }
+      const factor = inBuild ? 1.35 : inHint ? 1.25 : inAsc ? 1.15 : 1;
+      c.el.setAttribute('r', c.baseR * factor);
     }
+  }
+
+  function setHighlighted(keys) {
+    buildKeys = keys instanceof Set ? keys : new Set(keys);
+    refreshCircles();
+  }
+
+  // Слой подсказок (рекомендованные ноды) — независим от слоя плана билда.
+  function setHinted(keys) {
+    hintKeys = keys instanceof Set ? keys : new Set(keys);
+    refreshCircles();
+  }
+
+  // Слой восхождений: colorIndex (0..2) выбирает цвет обводки.
+  function setAscendancy(keys, colorIndex = 0) {
+    ascKeys = keys instanceof Set ? keys : new Set(keys);
+    ascColorIndex = colorIndex;
+    refreshCircles();
   }
 
   // --- пан и зум ---
@@ -64,6 +97,19 @@ export function renderTree(svg, model, tooltip, glossary = {}) {
     view.tx = (w - width * k) / 2 - minX * k;
     view.ty = (h - height * k) / 2 - minY * k;
     applyTransform();
+  }
+
+  // Центрирует нод в viewport; при сильном отдалении приближает до читаемого масштаба.
+  function focusOn(id) {
+    const n = model.byId.get(String(id));
+    if (!n) return false;
+    if (view.k < 1) view.k = 1;
+    const w = svg.clientWidth || window.innerWidth;
+    const h = svg.clientHeight || window.innerHeight;
+    view.tx = w / 2 - n.x * view.k;
+    view.ty = h / 2 - n.y * view.k;
+    applyTransform();
+    return true;
   }
 
   let drag = null;
@@ -135,5 +181,5 @@ export function renderTree(svg, model, tooltip, glossary = {}) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(fitToViewport, 150);
   });
-  return { fitToViewport, view, setHighlighted };
+  return { fitToViewport, view, setHighlighted, setHinted, setAscendancy, focusOn };
 }

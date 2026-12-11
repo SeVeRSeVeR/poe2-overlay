@@ -44,6 +44,31 @@ circle.node.highlight {
   filter: brightness(1.35);
 }
 
+/* Слой подсказок: рекомендованная нода — янтарная обводка (план билда остаётся зелёным). */
+circle.node.hinted {
+  stroke: #fbbf24;
+  stroke-width: 2.5;
+  filter: brightness(1.3);
+}
+
+/* Слой восхождений: цвет обводки зависит от восхождения (asc-0..asc-2). */
+circle.node.asc-hl {
+  stroke-width: 2.5;
+  filter: brightness(1.25);
+}
+
+circle.node.asc-0 {
+  stroke: #c084fc;
+}
+
+circle.node.asc-1 {
+  stroke: #22d3ee;
+}
+
+circle.node.asc-2 {
+  stroke: #f472b6;
+}
+
 .badge-build {
   color: #4ade80;
   font-weight: 600;
@@ -229,7 +254,8 @@ circle.node.highlight {
   margin-top: 8px;
 }
 
-.import-actions button {
+.import-actions button,
+.hints-actions button {
   padding: 5px 10px;
   background: rgba(30, 41, 59, 0.9);
   color: #e2e8f0;
@@ -239,7 +265,8 @@ circle.node.highlight {
   cursor: pointer;
 }
 
-.import-actions button:hover {
+.import-actions button:hover,
+.hints-actions button:hover {
   background: rgba(51, 65, 85, 0.95);
 }
 
@@ -252,12 +279,14 @@ circle.node.highlight {
   background: rgba(22, 163, 74, 0.9);
 }
 
-.import-actions .btn-danger {
+.import-actions .btn-danger,
+.hints-actions .btn-danger {
   color: #fca5a5;
   border-color: rgba(248, 113, 113, 0.45);
 }
 
-.import-actions .btn-danger:hover {
+.import-actions .btn-danger:hover,
+.hints-actions .btn-danger:hover {
   background: rgba(127, 29, 29, 0.6);
 }
 
@@ -270,4 +299,240 @@ circle.node.highlight {
 
 .import-status.error {
   color: #facc15;
+}
+
+/* --- Панель подсказок нод --- */
+
+.hints-open {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 90;
+  padding: 6px 12px;
+  background: rgba(13, 17, 23, 0.8);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hints-open:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.hints-panel {
+  position: fixed;
+  top: 48px;
+  left: 12px;
+  z-index: 96;
+  width: 360px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  padding: 12px;
+  background: rgba(13, 17, 23, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hints-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.hints-label {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.hints-select {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(2, 6, 12, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 13px;
+}
+
+.hints-section {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b6c2d2;
+}
+
+.hints-recs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hint-rec {
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hint-rec:hover {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.hint-rec.active {
+  border-color: rgba(251, 191, 36, 0.6);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.hint-rec-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hint-rec-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: #f8fafc;
+}
+
+.hint-badge {
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.badge-notable {
+  background: rgba(184, 145, 47, 0.25);
+  color: #d9b45c;
+  border: 1px solid rgba(184, 145, 47, 0.5);
+}
+
+.badge-keystone {
+  background: rgba(255, 210, 74, 0.2);
+  color: #ffd24a;
+  border: 1px solid rgba(255, 210, 74, 0.5);
+}
+
+.hint-dist {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.hint-reason {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #94a3b8;
+  overflow-wrap: anywhere;
+}
+
+.hints-asc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hints-empty {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 4px 0;
+}
+
+.hint-asc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.hint-asc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.asc-dot-0 {
+  background: #c084fc;
+}
+
+.asc-dot-1 {
+  background: #22d3ee;
+}
+
+.asc-dot-2 {
+  background: #f472b6;
+}
+
+.hint-asc-name {
+  flex: 1;
+  font-size: 13px;
+}
+
+.hint-asc-btn.active {
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+}
+
+.hints-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hints-legend {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+
+.legend-build {
+  background: #4ade80;
+}
+
+.legend-hint {
+  background: #fbbf24;
+}
+
+.legend-asc-0 {
+  background: #c084fc;
+}
+
+.legend-asc-1 {
+  background: #22d3ee;
+}
+
+.legend-asc-2 {
+  background: #f472b6;
 }
