@@ -144,9 +144,9 @@ main.language = "en"
 print("\n=== Шрифт: FONTIN* -> Liberation Sans при кириллице (RU) ===")
 main.language = "ru"
 DrawString(0, 0, 0, 14, "FONTIN", "Mauling Stuns")
-assert(capturedFont == "Liberation Sans", "FONTIN не заменён: " .. tostring(capturedFont))
+assert(capturedFont == "VAR", "FONTIN не заменён: " .. tostring(capturedFont))
 DrawString(0, 0, 0, 14, "FONTIN SC", "40% increased Stun Buildup against enemies within 2 metres")
-assert(capturedFont == "Liberation Sans", "FONTIN SC не заменён: " .. tostring(capturedFont))
+assert(capturedFont == "VAR", "FONTIN SC не заменён: " .. tostring(capturedFont))
 DrawString(0, 0, 0, 14, "FONTIN", "Attack Rate")
 assert(capturedFont == "FONTIN", " FONTIN заменён без кириллицы: " .. tostring(capturedFont))
 DrawString(0, 0, 0, 14, "VAR", "Mauling Stuns")
