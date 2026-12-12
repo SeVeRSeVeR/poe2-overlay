@@ -11,4 +11,12 @@ contextBridge.exposeInMainWorld('api', {
   onInit: (callback) => {
     ipcRenderer.on('overlay:init', (_event, payload) => callback(payload));
   },
+  // Маркет предмета из буфера обмена (main-процесс, src/market-eval.js)
+  marketEvaluate: () => ipcRenderer.invoke('market:evaluate'),
+  marketTradeSearch: (name) => ipcRenderer.invoke('market:trade-search', name),
+  marketCopy: (text) => ipcRenderer.invoke('market:copy', text),
+  marketOpenTrade: (url) => ipcRenderer.invoke('market:open-trade', url),
+  onMarketItem: (callback) => {
+    ipcRenderer.on('market:item', (_event, result) => callback(result));
+  },
 });

@@ -1,7 +1,8 @@
-import { app, BrowserWindow, ipcMain, globalShortcut } from 'electron';
+import { app, BrowserWindow, ipcMain, globalShortcut, clipboard, shell } from 'electron';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MARKET_HOTKEY, TRADE_SITE_ROOT, evaluate as marketEvaluate, tradeSearch } from '../market-eval.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TREE_JSON = path.join(__dirname, '..', '..', 'data', 'tree.json');
@@ -15,6 +16,7 @@ let win = null;
 let clickThrough = false;
 let activeHotkey = null;
 let quitHotkeyRegistered = false;
+let marketHotkeyRegistered = false;
 
 function toggleClickThrough() {
   if (!win || win.isDestroyed()) return;
@@ -23,6 +25,20 @@ function toggleClickThrough() {
   // но клики и фокус проходят насквозь (тултипы в этом режиме не работают).
   win.setIgnoreMouseEvents(clickThrough, { forward: true });
   win.webContents.send('overlay:clickthrough-state', clickThrough);
+}
+
+// Хоткей маркета: прочитать буфер обмена, разобрать предмет и показать панель оверлея.
+// При включённом click-through выключаем его — иначе кнопки панели не нажимаются.
+async function openMarketPanel() {
+  if (!win || win.isDestroyed()) return;
+  if (clickThrough) toggleClickThrough();
+  let result;
+  try {
+    result = await marketEvaluate();
+  } catch (err) {
+    result = { ok: false, hint: `Ошибка маркета: ${err.message}` };
+  }
+  if (win && !win.isDestroyed()) win.webContents.send('market:item', result);
 }
 
 app.whenReady().then(() => {
@@ -48,7 +64,37 @@ app.whenReady().then(() => {
       hotkey: activeHotkey,
       clickThrough,
       quitHotkey: quitHotkeyRegistered,
+      marketHotkey: marketHotkeyRegistered ? MARKET_HOTKEY : null,
+      marketTradeSiteRoot: TRADE_SITE_ROOT,
     });
+  });
+
+  // --- Маркет предмета из буфера обмена (ToS: буфер обмена разрешён; см. docs/findings §16) ---
+  ipcMain.handle('market:evaluate', async () => {
+    try {
+      return await marketEvaluate();
+    } catch (err) {
+      return { ok: false, hint: `Ошибка маркета: ${err.message}` };
+    }
+  });
+
+  ipcMain.handle('market:trade-search', async (_event, name) => {
+    try {
+      return await tradeSearch(name);
+    } catch (err) {
+      return { error: err.message };
+    }
+  });
+
+  ipcMain.handle('market:copy', async (_event, text) => {
+    if (typeof text === 'string') await clipboard.writeText(text);
+  });
+
+  ipcMain.handle('market:open-trade', async (_event, url) => {
+    // Открываем только официальный trade-домен PoE.
+    if (typeof url === 'string' && url.startsWith('https://www.pathofexile.com/')) {
+      await shell.openExternal(url);
+    }
   });
 
   ipcMain.handle('tree:load', async () => {
@@ -104,6 +150,15 @@ app.whenReady().then(() => {
     console.warn('Хоткей выхода CommandOrControl+Alt+Q не зарегистрирован (занят другим приложением)');
   }
   quitHotkeyRegistered = quitHotkeyOk;
+
+  // Маркет-хоткей: буфер обмена -> разбор предмета -> панель оверлея.
+  const marketHotkeyOk = globalShortcut.register(MARKET_HOTKEY, openMarketPanel);
+  if (marketHotkeyOk) {
+    console.log(`Зарегистрирован маркет-хоткей: ${MARKET_HOTKEY}`);
+  } else {
+    console.warn(`Маркет-хоткей ${MARKET_HOTKEY} не зарегистрирован (занят другим приложением)`);
+  }
+  marketHotkeyRegistered = marketHotkeyOk;
 });
 
 app.on('window-all-closed', () => app.quit());

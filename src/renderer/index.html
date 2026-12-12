@@ -12,6 +12,7 @@
   <div id="badge" class="badge">
     <span id="badge-hotkey" class="badge-hotkey">Ctrl+Shift+O — click-through</span>
     <span id="badge-quit" class="badge-hotkey">Ctrl+Alt+Q — закрыть</span>
+    <span id="badge-market" class="badge-hotkey">Ctrl+Alt+E — маркет предмета</span>
     <span id="badge-build" class="badge-build" hidden></span>
     <span id="mode-indicator" class="mode-indicator mode-interactive">INTERACTIVE</span>
   </div>
@@ -37,6 +38,20 @@
         <span class="legend-swatch legend-asc-1"></span>
         <span class="legend-swatch legend-asc-2"></span>
       </span>
+    </div>
+  </div>
+  <div id="market-panel" class="market-panel" hidden>
+    <div class="market-title" id="market-title"></div>
+    <div class="market-meta" id="market-meta"></div>
+    <div id="market-mods" class="market-mods"></div>
+    <div id="market-extra" class="market-extra"></div>
+    <div id="market-status" class="market-status"></div>
+    <div id="market-results" class="market-results" hidden></div>
+    <div class="market-actions">
+      <button id="market-copy">Copy text</button>
+      <button id="market-trade" class="btn-primary" hidden>Trade search</button>
+      <button id="market-open">Open trade site</button>
+      <button id="market-close">Close</button>
     </div>
   </div>
   <div id="import-panel" class="import-panel" hidden>

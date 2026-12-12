@@ -23,6 +23,17 @@ const recsListEl = document.getElementById('hints-recs');
 const ascListEl = document.getElementById('hints-asc');
 const resetHintsBtn = document.getElementById('reset-hints');
 const closeHintsBtn = document.getElementById('close-hints');
+const marketPanel = document.getElementById('market-panel');
+const marketTitleEl = document.getElementById('market-title');
+const marketMetaEl = document.getElementById('market-meta');
+const marketModsEl = document.getElementById('market-mods');
+const marketExtraEl = document.getElementById('market-extra');
+const marketStatusEl = document.getElementById('market-status');
+const marketResultsEl = document.getElementById('market-results');
+const marketCopyBtn = document.getElementById('market-copy');
+const marketTradeBtn = document.getElementById('market-trade');
+const marketOpenBtn = document.getElementById('market-open');
+const marketCloseBtn = document.getElementById('market-close');
 
 // Последний успешно применённый код билда — применяется автоматически при старте оверлея.
 const LAST_BUILD_KEY = 'poe2-overlay:lastBuildCode';
@@ -50,7 +61,7 @@ function setImportStatus(text, isError = false) {
 // --- Панель импорта кода билда ---
 // Окно focusable:false, поэтому на время открытия любой панели включаем фокус (IPC в main).
 function syncPanelFocus() {
-  const anyOpen = !importPanel.hidden || !hintsPanel.hidden;
+  const anyOpen = !importPanel.hidden || !hintsPanel.hidden || !marketPanel.hidden;
   return window.api.setFocusable(anyOpen);
 }
 
@@ -411,6 +422,143 @@ function initHints() {
   hintsOpenBtn.hidden = false;
 }
 
+// --- Панель маркета предмета (Ctrl+Alt+E, разбор в main-процессе: src/market-eval.js) ---
+// Источник данных — буфер обмена (текст предмета PoE2); trade-поиск — official trade2 API.
+let marketItem = null; // разобранный предмет (parseClipboard) или null в режиме подсказки
+let marketTradeUrl = null; // URL последнего trade-поиска для кнопки «Open trade site»
+let marketTradeSiteRoot = 'https://www.pathofexile.com/trade2/';
+const UNIQUE_RARITIES = new Set(['unique', 'relic']);
+
+function setMarketStatus(text, isError = false) {
+  marketStatusEl.textContent = text;
+  marketStatusEl.classList.toggle('error', isError);
+}
+
+function renderMarketHint(hint) {
+  marketItem = null;
+  marketTradeUrl = null;
+  marketTitleEl.textContent = 'Маркет предмета';
+  marketMetaEl.textContent = '';
+  marketModsEl.textContent = '';
+  marketExtraEl.textContent = '';
+  marketResultsEl.textContent = '';
+  marketResultsEl.hidden = true;
+  setMarketStatus(hint || 'Буфер обмена не похож на предмет PoE2', true);
+  marketTradeBtn.hidden = true;
+  openMarketPanel();
+}
+
+function renderMarketItem(item) {
+  marketItem = item;
+  marketTradeUrl = null;
+  marketTitleEl.textContent = item.name || 'Без имени';
+  const metaParts = [];
+  if (item.rarity) metaParts.push(item.rarity);
+  if (item.baseType) metaParts.push(item.baseType);
+  if (item.itemClass) metaParts.push(item.itemClass);
+  if (item.itemLevel != null) metaParts.push(`Item Level ${item.itemLevel}`);
+  if (item.quality != null) metaParts.push(`Quality +${item.quality}%`);
+  if (item.corrupted) metaParts.push('Corrupted');
+  marketMetaEl.textContent = metaParts.join(' · ');
+
+  marketModsEl.textContent = '';
+  for (const mod of item.mods) {
+    const row = document.createElement('div');
+    row.className = 'market-mod';
+    const en = document.createElement('div');
+    en.className = 'market-mod-en';
+    en.textContent = mod.text;
+    row.appendChild(en);
+    if (mod.ru) {
+      const ru = document.createElement('div');
+      ru.className = 'market-mod-ru';
+      ru.textContent = mod.ru;
+      row.appendChild(ru);
+    }
+    marketModsEl.appendChild(row);
+  }
+
+  marketExtraEl.textContent = '';
+  const extraParts = [];
+  for (const req of item.requirements) extraParts.push(`${req.name}: ${req.value}`);
+  if (item.sockets) extraParts.push(`Sockets: ${item.sockets}`);
+  if (item.links) extraParts.push(`Links: ${item.links}`);
+  if (extraParts.length) {
+    const extraEl = document.createElement('div');
+    extraEl.textContent = extraParts.join(' · ');
+    marketExtraEl.appendChild(extraEl);
+  }
+
+  marketResultsEl.textContent = '';
+  marketResultsEl.hidden = true;
+  setMarketStatus('');
+  marketTradeBtn.hidden = !UNIQUE_RARITIES.has((item.rarity || '').toLowerCase());
+  openMarketPanel();
+}
+
+function openMarketPanel() {
+  marketPanel.hidden = false;
+  document.addEventListener('keydown', onMarketKeydown);
+  syncPanelFocus();
+}
+
+function closeMarket() {
+  marketPanel.hidden = true;
+  marketItem = null;
+  document.removeEventListener('keydown', onMarketKeydown);
+  syncPanelFocus();
+}
+
+function onMarketKeydown(e) {
+  if (e.key === 'Escape') closeMarket();
+}
+
+// Результат хоткея из main-процесса: либо разобранный предмет, либо подсказка.
+function onMarketResult(result) {
+  if (result && result.ok) renderMarketItem(result.item);
+  else renderMarketHint(result && result.hint);
+}
+
+async function marketTradeSearch() {
+  if (!marketItem || !marketItem.name) return;
+  marketTradeBtn.disabled = true;
+  setMarketStatus(`Поиск на trade site (${marketItem.name})...`);
+  const result = await window.api.marketTradeSearch(marketItem.name);
+  marketTradeBtn.disabled = false;
+  if (result.error) {
+    setMarketStatus(`Trade search: ${result.error}`, true);
+    return;
+  }
+  marketTradeUrl = result.url || null;
+  marketResultsEl.textContent = '';
+  marketResultsEl.hidden = false;
+  const totalEl = document.createElement('div');
+  totalEl.className = 'market-results-total';
+  totalEl.textContent = result.total
+    ? `${result.total} листингов в лиге ${result.league} (показаны первые ${result.listings.length}):`
+    : `Листинги не найдены в лиге ${result.league} — можно открыть сайт.`;
+  marketResultsEl.appendChild(totalEl);
+  for (const listing of result.listings) {
+    const row = document.createElement('div');
+    row.className = 'market-result-row';
+    const price = listing.price != null ? `${listing.price} ${listing.currency}`.trim() : 'цена не указана';
+    const details = [price, listing.seller, listing.ilvl != null ? `ilvl ${listing.ilvl}` : '']
+      .filter(Boolean).join(' · ');
+    row.textContent = details;
+    marketResultsEl.appendChild(row);
+  }
+  setMarketStatus(result.total ? '' : 'Откройте сайт, чтобы подобрать похожие предметы.', !result.total);
+}
+
+marketCopyBtn.addEventListener('click', () => {
+  if (marketItem) window.api.marketCopy(marketItem.raw);
+});
+marketTradeBtn.addEventListener('click', marketTradeSearch);
+marketOpenBtn.addEventListener('click', () => {
+  window.api.marketOpenTrade(marketTradeUrl || marketTradeSiteRoot);
+});
+marketCloseBtn.addEventListener('click', closeMarket);
+
 importBtn.addEventListener('click', openImport);
 closeBtn.addEventListener('click', closeImport);
 applyBtn.addEventListener('click', applyBuild);
@@ -452,8 +600,21 @@ async function main() {
 
 // Индикатор режима click-through (управляется хоткеем в main-процессе).
 window.api.onClickThroughStateChange(setModeIndicator);
-window.api.onInit(({ hotkey, clickThrough, quitHotkey }) => {
+window.api.onInit(({ hotkey, clickThrough, quitHotkey, marketHotkey, marketTradeSiteRoot: root }) => {
   setModeIndicator(clickThrough);
+  if (root) marketTradeSiteRoot = root;
+  const badgeMarketEl = document.getElementById('badge-market');
+  if (!marketHotkey) {
+    badgeMarketEl.textContent = 'маркет: хоткей не зарегистрирован';
+    badgeMarketEl.classList.add('badge-warn');
+  } else {
+    const marketLabel = marketHotkey
+      .split('+')
+      .map((part) => (part === 'CommandOrControl' ? 'Ctrl' : part))
+      .join('+');
+    badgeMarketEl.textContent = `${marketLabel} — маркет предмета`;
+  }
+  window.api.onMarketItem(onMarketResult);
   const badgeHotkeyEl = document.getElementById('badge-hotkey');
   if (hotkey) {
     // 'CommandOrControl+Alt+O' -> 'Ctrl+Alt+O' (побайтово по сегментам, без двойного плюса)
