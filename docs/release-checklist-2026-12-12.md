@@ -20,7 +20,7 @@
    - проверить состав: нет Settings.xml/Builds/HeadlessWrapper/poe_api_response.json.
 6. **Релиз форка на GitHub:**
    - `gh release create ru-0.25.0.1` (или .2 если вошли market/i18n/авто-синхронизация)
-     в SeVeRSeVeR/PathOfBuilding-PoE2 с артефактами: Setup exe + portable zip +
+     в SeVeRSeVeR/PoE2-Ru-SeVeR (бывший PathOfBuilding-PoE2, переименован 12.12.2026) с артефактами: Setup exe + portable zip +
      tar DLL-набора (SimpleGraphicDLLs-ru.tar);
    - notes из docs/CHANGELOG-FORK.md (секция релиза);
    - push ветки ru (и simplegraphic-clone при изменениях патча).

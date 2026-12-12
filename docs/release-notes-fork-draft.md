@@ -1,4 +1,4 @@
-# Release notes — черновик (форк SeVeRSeVeR/PathOfBuilding-PoE2, ветка ru)
+# Release notes — черновик (форк SeVeRSeVeR/PoE2-Ru-SeVeR, ветка ru)
 
 Тег: ru-0.25.0.2 (база апстрима v0.25.0, данные 1.0 Export).
 Секции обновить фактическим составом перед `gh release create`.
