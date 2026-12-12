@@ -20,12 +20,15 @@ local glossaryPath = root .. "/pob2-ru/src/Modules/Lang_ru_glossary.lua"
 -- Заглушки глобалов SimpleGraphic: захватывают рисуемый текст (6-й аргумент
 -- DrawString, 3-й у DrawStringWidth/DrawStringCursorIndex).
 local captured = nil
+local capturedFont = nil
 DrawString = function(left, top, align, height, font, text)
 	captured = text
+	capturedFont = font
 	return 0, 0
 end
 DrawStringWidth = function(height, font, text)
 	captured = text
+	capturedFont = font
 	return 0
 end
 DrawStringCursorIndex = function(height, font, text, cursorX, cursorY)
@@ -138,6 +141,18 @@ end
 
 -- 3. Регресс EN: тот же набор строк без изменений (кэш сбрасывается при смене языка)
 main.language = "en"
+print("\n=== Шрифт: FONTIN* -> Liberation Sans при кириллице (RU) ===")
+main.language = "ru"
+DrawString(0, 0, 0, 14, "FONTIN", "Mauling Stuns")
+assert(capturedFont == "Liberation Sans", "FONTIN не заменён: " .. tostring(capturedFont))
+DrawString(0, 0, 0, 14, "FONTIN SC", "40% increased Stun Buildup against enemies within 2 metres")
+assert(capturedFont == "Liberation Sans", "FONTIN SC не заменён: " .. tostring(capturedFont))
+DrawString(0, 0, 0, 14, "FONTIN", "Attack Rate")
+assert(capturedFont == "FONTIN", " FONTIN заменён без кириллицы: " .. tostring(capturedFont))
+DrawString(0, 0, 0, 14, "VAR", "Mauling Stuns")
+assert(capturedFont == "VAR", "VAR подменён: " .. tostring(capturedFont))
+
+main.language = "en"
 print("\n=== EN passthrough (main.language = \"en\") ===")
 for _, t in ipairs(tests) do
 	local orig = t[1]
@@ -146,6 +161,9 @@ for _, t in ipairs(tests) do
 	if not ok then failures = failures + 1 end
 	print((ok and "OK  " or "FAIL") .. " " .. string.format("%q", orig) .. (ok and "" or (" -> " .. string.format("%q", got or ""))))
 end
+
+DrawString(0, 0, 0, 14, "FONTIN", "Mauling Stuns")
+assert(capturedFont == "FONTIN", "EN: FONTIN подменён: " .. tostring(capturedFont))
 
 print(("\nИтого: %d тестов, %d провалов"):format(#tests * 2 + 1, failures))
 os.exit(failures > 0 and 1 or 0)
