@@ -101,6 +101,13 @@ local tests = {
 		"Подсказка: нажмите Ctrl+D, чтобы отключить отображение различий статов." },
 	{ "^x80A080Tip: Press Ctrl+D to disable the display of stat differences.",
 		"^x80A080Подсказка: нажмите Ctrl+D, чтобы отключить отображение различий статов." },
+	-- хвостовой "^7" от wrapping'а Tooltip:AddLine (Classes/Tooltip.lua, maxWidth)
+	{ "^x80A080Tip: Press Ctrl+D to disable the display of stat differences.^7",
+		"^x80A080Подсказка: нажмите Ctrl+D, чтобы отключить отображение различий статов.^7" },
+	{ "^x8888FF40% increased Stun Buildup against enemies within 2 metres^7",
+		"^x8888FF40% повышение скорости накопления шкалы оглушения по врагам в радиусе 2 м^7" },
+	{ "Tip: Hold Ctrl to hide this tooltip.^7",
+		"Подсказка: удерживайте Ctrl, чтобы скрыть этот тултип.^7" },
 	-- ruPrefix: хвост (имя требуемой ноды) остаётся как есть — имена остаются оригинальными
 	{ "^xFF9922Requires allocation of node: Mauling Stuns",
 		"^xFF9922Требуется выделить ноду: Mauling Stuns" },
