@@ -6,6 +6,10 @@
 // Источники:
 //   data/glossary.json                  — nodes/stats/keywords (en→ru), по poe2db.tw data_ru
 //   data/poe2db-data-ru.json            — русские имена классов и восхождений
+//   data/labels-ru.json                 — en→ru стат-лейблы интерфейса PoB (BuildDisplayStats
+//     и др.); если файла нет — секции labels/segments не пишутся (обратная совместимость).
+//     Терминология — по официальной русской локализации PoE2 (poe2db.tw/ru) и
+//     конвенциям форка; переводы поддерживаются вручную, генератор их не придумывает.
 //   pob2-ru/src/TreeData/<ver>/tree.lua — английские имена классов/восхождений.
 //     В poe2db-data-ru нет английских полей имён (name уже русское), поэтому
 //     join выполняется по идентификаторам: ascendancy `internalId` в tree.lua
@@ -162,6 +166,82 @@ for (const [pat, repl] of patterns) {
   }
 }
 
+// --- 5b. labels-ru.json: стат-лейблы интерфейса (таблица labels + подстрочные segments) ---
+// Файл опционален: если data/labels-ru.json отсутствует, секции labels/segments
+// не пишутся (Lang_ru.lua деградирует до ru/ruPrefix/ruSegment, как раньше).
+const labelsPath = path.join(ROOT, 'data', 'labels-ru.json');
+const labels = fs.existsSync(labelsPath) ? readJson('data/labels-ru.json') : null;
+if (labels) {
+  for (const [k, v] of Object.entries(labels)) {
+    if (typeof k !== 'string' || typeof v !== 'string') {
+      throw new Error(`labels-ru.json: нестроговая пара ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+    }
+  }
+}
+
+// Корпус строк для проверки безопасности подстрочных замен: все label-литералы
+// `label = "..."` из исходников форка + все строковые литералы BuildDisplayStats.lua
+// (warnFunc-сообщения и прочие рисуемые строки). Сегмент-замена S безопасна, если
+// каждая строка корпуса, содержащая S как подстроку, сама есть в labels-ru.json
+// (тогда она переводится целиком раньше, чем S сработает внутри неё).
+function luaUnescape(s) {
+  try { return JSON.parse('"' + s + '"'); } catch (e) { return s; }
+}
+
+function collectLabelCorpus() {
+  const corpus = new Set();
+  const srcRoot = path.join(ROOT, 'pob2-ru', 'src');
+  const files = [];
+  (function walk(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p);
+      else if (ent.name.endsWith('.lua')) files.push(p);
+    }
+  })(srcRoot);
+  const labelRe = /label\s*=\s*"((?:[^"\\]|\\.)*)"/g;
+  const anyStrRe = /"((?:[^"\\]|\\.)*)"/g;
+  for (const f of files) {
+    const src = fs.readFileSync(f, 'utf8');
+    let m;
+    labelRe.lastIndex = 0;
+    while ((m = labelRe.exec(src))) corpus.add(luaUnescape(m[1]));
+    if (f.endsWith('BuildDisplayStats.lua')) {
+      anyStrRe.lastIndex = 0;
+      while ((m = anyStrRe.exec(src))) corpus.add(luaUnescape(m[1]));
+    }
+  }
+  return corpus;
+}
+
+// Сегменты: лейблы с 2+ словами (однословные — только точная таблица labels:
+// подстрочная замена одного слова задевает посторонние строки, напр. "Base" в
+// "Base Type"/"Base Leech", "Armour" в "Body Armour"). Дополнительно — фильтр
+// безопасности по корпусу (см. collectLabelCorpus). Порядок пар: длина по
+// убыванию, затем лексикографически — более длинный лейбл заменяется раньше
+// вложенного в него (Lang_ru применяет массив по порядку).
+function buildSegments(labels, corpus) {
+  if (!labels) return [];
+  const labelSet = new Set(Object.keys(labels));
+  const candidates = Object.keys(labels)
+    .filter(k => k.trim().split(/\s+/).filter(Boolean).length >= 2);
+  const excluded = [];
+  const safe = [];
+  for (const s of candidates) {
+    let unsafeHolder = null;
+    for (const L of corpus) {
+      if (L !== s && L.includes(s) && !labelSet.has(L)) { unsafeHolder = L; break; }
+    }
+    if (unsafeHolder) excluded.push([s, unsafeHolder]);
+    else safe.push(s);
+  }
+  safe.sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
+  return { pairs: safe.map(en => [en, labels[en]]), excluded };
+}
+
+const corpus = labels ? collectLabelCorpus() : new Set();
+const segmentInfo = buildSegments(labels, corpus);
+
 // --- 6. Сборка файла ---
 function tableBlock(name, entries) {
   const lines = [`  ${name} = {`];
@@ -175,7 +255,8 @@ function tableBlock(name, entries) {
 const out = [];
 out.push('-- Автогенерация: tools/gen-lang-glossary.cjs (оверлей-репо PoE2). Не править вручную.');
 out.push(`-- Источники: data/glossary.json (poe2db.tw data_ru), data/poe2db-data-ru.json,`);
-out.push(`-- pob2-ru/src/TreeData/${ver}/tree.lua (join internalId<->name для классов/восхождений).`);
+out.push(`-- pob2-ru/src/TreeData/${ver}/tree.lua (join internalId<->name для классов/восхождений),`);
+out.push('-- data/labels-ru.json (en→ru стат-лейблы интерфейса; секции labels/segments).');
 out.push('-- Пересобрать: node tools/gen-lang-glossary.cjs ' + ver);
 out.push('-- Подключение: Modules/Lang_ru.lua (хук в translate()).');
 out.push('return {');
@@ -185,6 +266,22 @@ out.push(tableBlock('keywords', sortedEntries(keywords)));
 out.push('  -- en→ru имена классов и восхождений (join по internalId/префиксу id;');
 out.push('  -- EN-строка обязана встречаться в tree.lua, RU-строка — в poe2db-data-ru)');
 out.push(tableBlock('classes', sortedEntries(classes)));
+if (labels) {
+  out.push('  -- en→ru стат-лейблы интерфейса (data/labels-ru.json): левая панель билда,');
+  out.push('  -- заголовки breakdown-таблиц, лейблы в строках сравнения тултипов нод.');
+  out.push('  -- Поиск в Lang_ru.lua: labels -> classes -> nodes -> stats.');
+  out.push(tableBlock('labels', sortedEntries(labels)));
+  out.push('  -- {en-фраза, ru-замена} — подстрочные замены лейблов внутри динамических');
+  out.push('  -- строк («+0.1 Average Damage (+25.6%)»). Порядок пар значим: длина по');
+  out.push('  -- убыванию (генератор), более длинный лейбл заменяется раньше вложенного.');
+  out.push('  -- В сегменты не попадают однословные лейблы и лейблы, подстрочная замена');
+  out.push('  -- которых задела бы другие строки корпуса (см. генератор, buildSegments).');
+  out.push('  segments = {');
+  for (const [en, ru] of segmentInfo.pairs) {
+    out.push(`    { ${luaStr(en)}, ${luaStr(ru)} },`);
+  }
+  out.push('  },');
+}
 out.push('  -- {luaPattern, replacement}; порядок значит: первый сработавший побеждает.');
 out.push('  -- Числа/цветовые коды захватываются в %1; ведущий цветовой код уже снят хуком.');
 out.push('  patterns = {');
@@ -201,19 +298,27 @@ fs.writeFileSync(outFile, out.join('\n'), 'utf8');
 // --- 7. Отчёт ---
 console.log(`Записан ${path.relative(ROOT, outFile)} (${fs.statSync(outFile).size} байт)`);
 console.log(`nodes: ${Object.keys(nodes).length}, stats: ${Object.keys(stats).length}, keywords: ${Object.keys(keywords).length}, classes: ${Object.keys(classes).length}, patterns: ${patterns.length}`);
+console.log(`labels: ${labels ? Object.keys(labels).length : 'нет файла data/labels-ru.json'}, segments: ${segmentInfo.pairs.length}, корпус проверки: ${corpus.size} строк`);
+if (segmentInfo.excluded.length) {
+  console.log('Исключены из segments (подстрочная замена задела бы другие строки корпуса):');
+  for (const [s, h] of segmentInfo.excluded) console.log(`  ${JSON.stringify(s)} <- ${JSON.stringify(h.length > 70 ? h.slice(0, 70) + '…' : h)}`);
+}
 console.log('"Mauling Stuns" в nodes:', JSON.stringify(nodes['Mauling Stuns']));
 console.log('Join классов/восхождений:');
 for (const l of joinLog) console.log('  ' + l);
 if (unmatchedAsc.length) console.log('Не сматчилось internalId (нет в poe2db): ' + unmatchedAsc.join(', '));
 if (classesAbsentInTree.length) console.log('Классы poe2db, отсутствующие в tree.lua ' + ver + ': ' + classesAbsentInTree.join(', '));
 for (const w of classWarnings) console.log('WARN: ' + w);
-// Пересечения ключей (lookup-порядок в Lang_ru: nodes -> stats -> classes)
+// Пересечения ключей (lookup-порядок в Lang_ru: labels -> classes -> nodes -> stats)
 const nodeKeys = new Set(Object.keys(nodes));
 const statKeys = new Set(Object.keys(stats));
 const classKeys = new Set(Object.keys(classes));
+const labelKeys = labels ? new Set(Object.keys(labels)) : new Set();
 const crossNs = [...statKeys].filter(k => nodeKeys.has(k));
 const crossNc = [...classKeys].filter(k => nodeKeys.has(k));
 const crossSc = [...classKeys].filter(k => statKeys.has(k));
+const crossL = [...labelKeys].filter(k => nodeKeys.has(k) || statKeys.has(k) || classKeys.has(k));
 if (crossNs.length) console.log('Пересечение nodes/stats: ' + crossNs.join(', '));
 if (crossNc.length) console.log('Пересечение nodes/classes: ' + crossNc.join(', '));
 if (crossSc.length) console.log('Пересечение stats/classes: ' + crossSc.join(', '));
+if (crossL.length) console.log('Пересечение labels с nodes/stats/classes (labels проверяются первыми): ' + crossL.join(', '));

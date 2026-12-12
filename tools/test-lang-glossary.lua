@@ -5,11 +5,13 @@
 --
 -- Проверяет:
 --   1) Lang_ru_glossary.lua загружается и содержит таблицы nodes/stats/keywords/
---      classes/patterns;
+--      classes/labels/segments и паттерны;
 --   2) translate() (через подменённый DrawString) переводит строки тултипов нод
 --      при main.language == "ru": имена нод, stat-строки, классы/восхождения,
 --      съём ведущих цветовых кодов SimpleGraphic, runtime-правила
---      "Grants Skill: X" / "+N to <атрибут>", паттерны динамических строк;
+--      "Grants Skill: X" / "+N to <атрибут>", паттерны динамических строк,
+--      стат-лейблы интерфейса (labels) и их подстрочные замены внутри
+--      динамических строк (segments);
 --   3) регресс EN: при main.language == "en" те же строки возвращаются без изменений.
 
 local scriptDir = (arg and arg[0] or ""):match("^(.*[/\\])") or ""
@@ -48,12 +50,17 @@ assert(type(glossary) == "table", "глоссарий не таблица")
 assert(type(glossary.nodes) == "table" and type(glossary.stats) == "table"
 	and type(glossary.keywords) == "table" and type(glossary.classes) == "table"
 	and type(glossary.patterns) == "table", "в глоссарии нет таблиц")
+assert(type(glossary.labels) == "table", "в глоссарии нет таблицы labels")
+assert(type(glossary.segments) == "table", "в глоссарии нет таблицы segments")
 assert(glossary.nodes["Mauling Stuns"] == "Оглушение и избиение", "нет ключа Mauling Stuns")
-print(("глоссарий: nodes=%d stats=%d keywords=%d classes=%d patterns=%d"):format(
+assert(glossary.labels["Average Damage"] == "Средний урон", "нет лейбла Average Damage")
+print(("глоссарий: nodes=%d stats=%d keywords=%d classes=%d labels=%d segments=%d patterns=%d"):format(
 	(function() local n = 0 for _ in pairs(glossary.nodes) do n = n + 1 end return n end)(),
 	(function() local n = 0 for _ in pairs(glossary.stats) do n = n + 1 end return n end)(),
 	(function() local n = 0 for _ in pairs(glossary.keywords) do n = n + 1 end return n end)(),
 	(function() local n = 0 for _ in pairs(glossary.classes) do n = n + 1 end return n end)(),
+	(function() local n = 0 for _ in pairs(glossary.labels) do n = n + 1 end return n end)(),
+	#glossary.segments,
 	#glossary.patterns))
 
 -- 2. Lang_ru перехватывает DrawString* (загружается после заглушек)
@@ -114,6 +121,25 @@ local tests = {
 	-- ruPrefix: хвост (имя требуемой ноды) остаётся как есть — имена остаются оригинальными
 	{ "^xFF9922Requires allocation of node: Mauling Stuns",
 		"^xFF9922Требуется выделить ноду: Mauling Stuns" },
+	-- стат-лейблы интерфейса (глоссарий labels, точное совпадение)
+	{ "Average Damage", "Средний урон" },
+	{ "Evasion rating", "Уклонение" },
+	{ "Attack Rate", "Скорость атаки" },
+	{ "Socket Group: Both", "Группа гнёзд: оба набора" },
+	-- формат левой панели билда (Build.lua/TextListControl): labelColor..label..":"
+	{ "^7Average Damage:", "^7Средний урон:" },
+	{ "^x88FFFFEnergy Shield:", "^x88FFFFЭнергетический щит:" },
+	{ "Evasion rating:", "Уклонение:" },
+	-- подстрочные замены (глоссарий segments): лейбл внутри динамической строки
+	-- сравнения тултипа ноды (Build:AddStatComparesToTooltip + BuildDisplayStats)
+	{ "+0.1 Average Damage (+25.6%)", "+0.1 Средний урон (+25.6%)" },
+	{ "+12 Evasion rating (+3.4%)", "+12 Уклонение (+3.4%)" },
+	-- сегмент с динамическим хвостом: хвост остаётся как есть (известный пробел)
+	{ "Socket Group: Set 1", "Группа гнёзд: Set 1" },
+	{ "^7Main Skill: Set 1", "^7Основной навык: Set 1" },
+	-- безопасность segments: лейбл, подстрочная замена которого задела бы
+	-- посторонние строки (Total Life Degen и пр.), исключён — строка не меняется
+	{ "Total Life Degen", "Total Life Degen" },
 }
 
 local failures = 0
@@ -147,8 +173,12 @@ DrawString(0, 0, 0, 14, "FONTIN", "Mauling Stuns")
 assert(capturedFont == "VAR", "FONTIN не заменён: " .. tostring(capturedFont))
 DrawString(0, 0, 0, 14, "FONTIN SC", "40% increased Stun Buildup against enemies within 2 metres")
 assert(capturedFont == "VAR", "FONTIN SC не заменён: " .. tostring(capturedFont))
+-- переведённый лейбл содержит кириллицу — семейство заменяется на VAR
 DrawString(0, 0, 0, 14, "FONTIN", "Attack Rate")
-assert(capturedFont == "FONTIN", " FONTIN заменён без кириллицы: " .. tostring(capturedFont))
+assert(capturedFont == "VAR", "FONTIN не заменён для переведённого лейбла: " .. tostring(capturedFont))
+-- строка без перевода (исключённый из segments лейбл) — семейство не меняется
+DrawString(0, 0, 0, 14, "FONTIN", "Total Life Degen")
+assert(capturedFont == "FONTIN", "FONTIN заменён без кириллицы: " .. tostring(capturedFont))
 DrawString(0, 0, 0, 14, "VAR", "Mauling Stuns")
 assert(capturedFont == "VAR", "VAR подменён: " .. tostring(capturedFont))
 
